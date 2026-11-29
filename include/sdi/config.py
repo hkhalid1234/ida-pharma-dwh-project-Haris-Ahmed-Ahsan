@@ -9,6 +9,7 @@ RAW_DIR = DATA_DIR / "raw"            # original 7 CSVs from the course dataset
 INCOMING_DIR = DATA_DIR / "incoming"  # landing zone watched by the file-watcher
 ARCHIVE_DIR = DATA_DIR / "archive"    # files move here after a successful load
 PARQUET_DIR = DATA_DIR / "parquet"    # partitioned fact exports (query layer)
+BI_DIR = DATA_DIR / "bi"              # Power BI dashboard tables (BI layer), refreshed by every DAG run
 DUCKDB_PATH = os.getenv("SDI_DUCKDB_PATH", str(DATA_DIR / "warehouse" / "sdi_mart.duckdb"))
 
 # Staging area / ODS (PostgreSQL). Also hosts the ops_* observability tables.

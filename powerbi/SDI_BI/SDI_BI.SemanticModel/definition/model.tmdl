@@ -1,0 +1,17 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder","Dashboard1_Hospital_Forecast_Actual","Dashboard1_Regional_Buffer_Coverage","Dashboard2_Channel_Revenue_Margin","Dashboard3_Fast_vs_Slow_Movers","Refresh_Log"]
+
+ref table Dashboard1_Hospital_Forecast_Actual
+ref table Dashboard1_Regional_Buffer_Coverage
+ref table Dashboard2_Channel_Revenue_Margin
+ref table Dashboard3_Fast_vs_Slow_Movers
+ref table Refresh_Log
+
+ref cultureInfo en-US

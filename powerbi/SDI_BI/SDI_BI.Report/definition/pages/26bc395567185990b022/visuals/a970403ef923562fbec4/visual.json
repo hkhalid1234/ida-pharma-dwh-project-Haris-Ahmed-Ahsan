@@ -1,0 +1,305 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "a970403ef923562fbec4",
+  "position": {
+    "x": 20,
+    "y": 675,
+    "z": 11000,
+    "width": 1250,
+    "height": 385,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Fast_vs_Slow_Movers"
+                    }
+                  },
+                  "Property": "Rank"
+                }
+              },
+              "queryRef": "Dashboard3_Fast_vs_Slow_Movers.Rank",
+              "nativeQueryRef": "Rank",
+              "displayName": "Rank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Fast_vs_Slow_Movers"
+                    }
+                  },
+                  "Property": "MedicineName"
+                }
+              },
+              "queryRef": "Dashboard3_Fast_vs_Slow_Movers.MedicineName",
+              "nativeQueryRef": "Medicine",
+              "displayName": "Medicine"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Fast_vs_Slow_Movers"
+                    }
+                  },
+                  "Property": "TherapeuticClass"
+                }
+              },
+              "queryRef": "Dashboard3_Fast_vs_Slow_Movers.TherapeuticClass",
+              "nativeQueryRef": "Therapeutic class",
+              "displayName": "Therapeutic class"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Fast_vs_Slow_Movers"
+                    }
+                  },
+                  "Property": "StorageSLA"
+                }
+              },
+              "queryRef": "Dashboard3_Fast_vs_Slow_Movers.StorageSLA",
+              "nativeQueryRef": "Storage",
+              "displayName": "Storage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Fast_vs_Slow_Movers"
+                    }
+                  },
+                  "Property": "VelocityClass"
+                }
+              },
+              "queryRef": "Dashboard3_Fast_vs_Slow_Movers.VelocityClass",
+              "nativeQueryRef": "Group",
+              "displayName": "Group"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Fast_vs_Slow_Movers"
+                    }
+                  },
+                  "Property": "PacksSold"
+                }
+              },
+              "queryRef": "Dashboard3_Fast_vs_Slow_Movers.PacksSold",
+              "nativeQueryRef": "Packs sold",
+              "displayName": "Packs sold"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Fast_vs_Slow_Movers"
+                    }
+                  },
+                  "Property": "AvgShelfDays"
+                }
+              },
+              "queryRef": "Dashboard3_Fast_vs_Slow_Movers.AvgShelfDays",
+              "nativeQueryRef": "Avg shelf days",
+              "displayName": "Avg shelf days"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Fast_vs_Slow_Movers"
+                    }
+                  },
+                  "Property": "NearExpiryPct"
+                }
+              },
+              "queryRef": "Dashboard3_Fast_vs_Slow_Movers.NearExpiryPct",
+              "nativeQueryRef": "% sold under 180 days to expiry",
+              "displayName": "% sold under 180 days to expiry"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard3_Fast_vs_Slow_Movers"
+                  }
+                },
+                "Property": "Rank"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fast and slow movers by therapeutic class'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0f7d084b90e85d469a94",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard3_Fast_vs_Slow_Movers"
+              }
+            },
+            "Property": "VelocityClass"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "Dashboard3_Fast_vs_Slow_Movers",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Not": {
+                  "Expression": {
+                    "In": {
+                      "Expressions": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Source": "d"
+                              }
+                            },
+                            "Property": "VelocityClass"
+                          }
+                        }
+                      ],
+                      "Values": [
+                        [
+                          {
+                            "Literal": {
+                              "Value": "'Middle'"
+                            }
+                          }
+                        ]
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

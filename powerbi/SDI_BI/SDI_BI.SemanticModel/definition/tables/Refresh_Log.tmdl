@@ -1,0 +1,94 @@
+table Refresh_Log
+	lineageTag: caa91412-2502-5444-a55d-ae4cb5685d3f
+
+	measure 'Latest Batch' = VAR lastLoad = MAX(Refresh_Log[LoadedAt]) RETURN CALCULATE(MAX(Refresh_Log[BatchID]), Refresh_Log[LoadedAt] = lastLoad)
+		lineageTag: 22e300fb-5f8b-5a4f-84ef-bd2d646b9b8e
+
+	measure 'Data Up To' = FORMAT(MAX(Refresh_Log[LatestSalesDate]), "dd mmm yyyy")
+		lineageTag: 01144544-f670-5b4e-b7b1-6952dd2184bc
+
+	measure 'Warehouse Sales Rows' = MAX(Refresh_Log[TotalSalesRows])
+		formatString: #,0
+		lineageTag: 60ddf997-fc0e-5088-8af7-193a56333c51
+
+	column BatchID
+		dataType: string
+		lineageTag: b49360c0-fb01-551d-825e-ec61ece74e1a
+		summarizeBy: none
+		sourceColumn: BatchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadedAt
+		dataType: string
+		lineageTag: fec65937-e407-5a76-997f-89aaf4b25c72
+		summarizeBy: none
+		sourceColumn: LoadedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesRowsLoaded
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7b5d0a12-20b3-5d5d-8d91-83dc1e80e2e9
+		summarizeBy: sum
+		sourceColumn: SalesRowsLoaded
+
+		annotation SummarizationSetBy = Automatic
+
+	column DemandRowsLoaded
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9f8a29c1-decc-58b5-8324-ec3c6c9c6cb6
+		summarizeBy: sum
+		sourceColumn: DemandRowsLoaded
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedicineVersionsAdded
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4661c998-77e8-5216-96b4-2ff03decc332
+		summarizeBy: sum
+		sourceColumn: MedicineVersionsAdded
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalSalesRows
+		dataType: int64
+		formatString: #,0
+		lineageTag: b3c23f2e-3fe2-5d27-ab84-2fc52dca5ff2
+		summarizeBy: sum
+		sourceColumn: TotalSalesRows
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalDemandRows
+		dataType: int64
+		formatString: #,0
+		lineageTag: b221f2ab-d2e1-58be-aee1-9440e204fab3
+		summarizeBy: sum
+		sourceColumn: TotalDemandRows
+
+		annotation SummarizationSetBy = Automatic
+
+	column LatestSalesDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: e19a8bd0-0ee1-5603-8ded-07b49ac99953
+		summarizeBy: none
+		sourceColumn: LatestSalesDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Refresh_Log = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Refresh_Log.csv") else File.Contents(DataFolder & "Refresh_Log.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"BatchID", type text}, {"LoadedAt", type text}, {"SalesRowsLoaded", Int64.Type}, {"DemandRowsLoaded", Int64.Type}, {"MedicineVersionsAdded", Int64.Type}, {"TotalSalesRows", Int64.Type}, {"TotalDemandRows", Int64.Type}, {"LatestSalesDate", type date}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

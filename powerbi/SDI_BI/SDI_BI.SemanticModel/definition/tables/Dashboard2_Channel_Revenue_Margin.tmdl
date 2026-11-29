@@ -1,0 +1,101 @@
+table Dashboard2_Channel_Revenue_Margin
+	lineageTag: 99b5ca69-b794-50c9-a89b-49ebc85489ae
+
+	measure 'Total Net Sales' = SUM(Dashboard2_Channel_Revenue_Margin[NetSalesUSD])
+		formatString: \$#,0
+		lineageTag: 68654124-b3fd-5e84-9aba-6a05336d86d9
+
+	measure 'Gross Margin %' = DIVIDE(SUM(Dashboard2_Channel_Revenue_Margin[GrossMarginUSD]), SUM(Dashboard2_Channel_Revenue_Margin[NetSalesUSD]))
+		formatString: 0.0%
+		lineageTag: aaeb635b-e98a-5cb3-ac6a-e75b3270de7a
+
+	measure 'Packs Sold' = SUM(Dashboard2_Channel_Revenue_Margin[PacksSold])
+		formatString: #,0
+		lineageTag: 7bba6a09-0e48-5526-874f-10154b0d15c0
+
+	measure 'Gross Margin' = SUM(Dashboard2_Channel_Revenue_Margin[GrossMarginUSD])
+		formatString: \$#,0
+		lineageTag: f42f5bff-95fa-513e-a5f6-95d1ceab88ec
+
+	column Month
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 2e30d505-eec7-5e04-a025-555a49ca0d3a
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommercialChannel
+		dataType: string
+		lineageTag: 5fbd89f0-52ad-5c13-92b3-0622d9c772a7
+		summarizeBy: none
+		sourceColumn: CommercialChannel
+
+		annotation SummarizationSetBy = Automatic
+
+	column NetSalesUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8c37af19-d880-508d-9029-abed3bb12f1c
+		summarizeBy: sum
+		sourceColumn: NetSalesUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostOfGoodsSoldUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c71089b0-79c6-54de-a3f3-cc4d8a596402
+		summarizeBy: sum
+		sourceColumn: CostOfGoodsSoldUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrossMarginUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 02e5cda3-a4ff-5ada-877c-8bf1482a695c
+		summarizeBy: sum
+		sourceColumn: GrossMarginUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 703ee80b-5a06-59cb-9e7f-235c95ceaee0
+		summarizeBy: sum
+		sourceColumn: DiscountUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column PacksSold
+		dataType: int64
+		formatString: #,0
+		lineageTag: d1c4111a-4ddb-586b-9326-4f51d2c4ff16
+		summarizeBy: sum
+		sourceColumn: PacksSold
+
+		annotation SummarizationSetBy = Automatic
+
+	column Transactions
+		dataType: int64
+		formatString: #,0
+		lineageTag: e6e0fd88-63bf-5058-a5bb-206d817f8d00
+		summarizeBy: sum
+		sourceColumn: Transactions
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard2_Channel_Revenue_Margin = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard2_Channel_Revenue_Margin.csv") else File.Contents(DataFolder & "Dashboard2_Channel_Revenue_Margin.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Month", type date}, {"CommercialChannel", type text}, {"NetSalesUSD", type number}, {"CostOfGoodsSoldUSD", type number}, {"GrossMarginUSD", type number}, {"DiscountUSD", type number}, {"PacksSold", Int64.Type}, {"Transactions", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

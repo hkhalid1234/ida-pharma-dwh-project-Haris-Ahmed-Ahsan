@@ -1,0 +1,65 @@
+table Dashboard1_Regional_Buffer_Coverage
+	lineageTag: 11756177-e81c-5463-bf7f-1a0f251c878a
+
+	column MetropolitanArea
+		dataType: string
+		lineageTag: 1794b18c-a457-5cc0-9f6f-72db69b372cc
+		summarizeBy: none
+		sourceColumn: MetropolitanArea
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateCode
+		dataType: string
+		lineageTag: 6576b86b-a12f-52d7-84fc-e4f6ac2006c4
+		summarizeBy: none
+		sourceColumn: StateCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column HospitalName
+		dataType: string
+		lineageTag: b9f008cc-65af-5d02-959c-d2a8c2e6152f
+		summarizeBy: none
+		sourceColumn: HospitalName
+
+		annotation SummarizationSetBy = Automatic
+
+	column HospitalRequestedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 972df11a-50bc-5747-936c-484bbfb5d7fb
+		summarizeBy: sum
+		sourceColumn: HospitalRequestedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column HospitalUnfulfilledPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6c371120-7f1c-5243-b00e-60d7450ac0f8
+		summarizeBy: sum
+		sourceColumn: HospitalUnfulfilledPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column RetailPacksSold
+		dataType: int64
+		formatString: #,0
+		lineageTag: d754c62c-3b3c-545b-888c-6362968f1078
+		summarizeBy: sum
+		sourceColumn: RetailPacksSold
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard1_Regional_Buffer_Coverage = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard1_Regional_Buffer_Coverage.csv") else File.Contents(DataFolder & "Dashboard1_Regional_Buffer_Coverage.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"MetropolitanArea", type text}, {"StateCode", type text}, {"HospitalName", type text}, {"HospitalRequestedPacks", Int64.Type}, {"HospitalUnfulfilledPacks", Int64.Type}, {"RetailPacksSold", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

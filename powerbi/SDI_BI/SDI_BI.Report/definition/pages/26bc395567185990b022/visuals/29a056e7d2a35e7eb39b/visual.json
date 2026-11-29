@@ -1,0 +1,214 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "29a056e7d2a35e7eb39b",
+  "position": {
+    "x": 1285,
+    "y": 675,
+    "z": 12000,
+    "width": 615,
+    "height": 290,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Refresh_Log"
+                    }
+                  },
+                  "Property": "BatchID"
+                }
+              },
+              "queryRef": "Refresh_Log.BatchID",
+              "nativeQueryRef": "Batch",
+              "displayName": "Batch"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Refresh_Log"
+                    }
+                  },
+                  "Property": "LoadedAt"
+                }
+              },
+              "queryRef": "Refresh_Log.LoadedAt",
+              "nativeQueryRef": "Loaded at",
+              "displayName": "Loaded at"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Refresh_Log"
+                    }
+                  },
+                  "Property": "SalesRowsLoaded"
+                }
+              },
+              "queryRef": "Refresh_Log.SalesRowsLoaded",
+              "nativeQueryRef": "Sales rows added",
+              "displayName": "Sales rows added"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Refresh_Log"
+                    }
+                  },
+                  "Property": "DemandRowsLoaded"
+                }
+              },
+              "queryRef": "Refresh_Log.DemandRowsLoaded",
+              "nativeQueryRef": "Hospital rows added",
+              "displayName": "Hospital rows added"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Refresh_Log"
+                    }
+                  },
+                  "Property": "TotalSalesRows"
+                }
+              },
+              "queryRef": "Refresh_Log.TotalSalesRows",
+              "nativeQueryRef": "Total sales rows",
+              "displayName": "Total sales rows"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Refresh_Log"
+                    }
+                  },
+                  "Property": "LatestSalesDate"
+                }
+              },
+              "queryRef": "Refresh_Log.LatestSalesDate",
+              "nativeQueryRef": "Sales up to",
+              "displayName": "Sales up to"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Refresh_Log"
+                  }
+                },
+                "Property": "LoadedAt"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Refresh history (one row per DAG run)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

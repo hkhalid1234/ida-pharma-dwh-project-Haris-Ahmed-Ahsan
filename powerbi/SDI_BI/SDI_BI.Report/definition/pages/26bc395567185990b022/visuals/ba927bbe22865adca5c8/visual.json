@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "ba927bbe22865adca5c8",
+  "position": {
+    "x": 650,
+    "y": 105,
+    "z": 5000,
+    "width": 300,
+    "height": 120,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Fast_vs_Slow_Movers"
+                    }
+                  },
+                  "Property": "Avg Shelf Days (Cold Chain)"
+                }
+              },
+              "queryRef": "Dashboard3_Fast_vs_Slow_Movers.Avg Shelf Days (Cold Chain)",
+              "nativeQueryRef": "Avg shelf days, cold chain",
+              "displayName": "Avg shelf days, cold chain"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

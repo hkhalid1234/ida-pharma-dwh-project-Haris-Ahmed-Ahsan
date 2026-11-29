@@ -3,7 +3,7 @@
 set -e
 source "$(dirname "$0")/airflow_env.sh"
 mkdir -p "$AIRFLOW_HOME/logs"
-pg_isready -q -h localhost || { echo "Postgres is not running: brew services start postgresql@16"; exit 1; }
+pg_isready -q -h localhost || { echo "Postgres is not running (macOS: brew services start postgresql@16, WSL: sudo service postgresql start)"; exit 1; }
 airflow db migrate > "$AIRFLOW_HOME/logs/migrate.log" 2>&1
 airflow users create --username admin --password admin --firstname SDI --lastname Admin \
   --role Admin --email admin@example.com > /dev/null 2>&1 || true

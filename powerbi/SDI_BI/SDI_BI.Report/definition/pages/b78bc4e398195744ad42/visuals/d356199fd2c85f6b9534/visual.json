@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "d356199fd2c85f6b9534",
+  "position": {
+    "x": 1100,
+    "y": 105,
+    "z": 7000,
+    "width": 255,
+    "height": 120,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard1_Hospital_Forecast_Actual"
+                    }
+                  },
+                  "Property": "Total Unfulfilled Packs"
+                }
+              },
+              "queryRef": "Dashboard1_Hospital_Forecast_Actual.Total Unfulfilled Packs",
+              "nativeQueryRef": "Unfulfilled Hospital Packs",
+              "displayName": "Unfulfilled Hospital Packs"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

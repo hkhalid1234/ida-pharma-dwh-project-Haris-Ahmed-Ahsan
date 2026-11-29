@@ -1,0 +1,79 @@
+table Dashboard1_Hospital_Forecast_Actual
+	lineageTag: 7fe1e00d-85c9-5cf2-bb32-8cce5b28539b
+
+	measure 'Hospital Service Level' = DIVIDE(SUM(Dashboard1_Hospital_Forecast_Actual[RequestedPacks]) - SUM(Dashboard1_Hospital_Forecast_Actual[UnfulfilledPacks]), SUM(Dashboard1_Hospital_Forecast_Actual[RequestedPacks]))
+		formatString: 0.00%
+		lineageTag: 13e73572-7d23-5c11-bd8b-9f2f9595796f
+
+	measure 'Total Unfulfilled Packs' = SUM(Dashboard1_Hospital_Forecast_Actual[UnfulfilledPacks])
+		formatString: #,0
+		lineageTag: 23b5502f-7000-5371-886e-d3958076cd80
+
+	measure 'Consumed vs Forecast' = DIVIDE(SUM(Dashboard1_Hospital_Forecast_Actual[ActualConsumedPacks]), SUM(Dashboard1_Hospital_Forecast_Actual[ForecastPacks]))
+		formatString: 0.0%
+		lineageTag: c03126de-c310-5237-9de9-5bdeaad84b2b
+
+	column Month
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: f56bf3e1-8c6a-5d27-9360-65ad47b27d99
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column TherapeuticCategory
+		dataType: string
+		lineageTag: 655f6e54-4f19-594b-92aa-432b989296b7
+		summarizeBy: none
+		sourceColumn: TherapeuticCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column ForecastPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: cafcd7e3-e706-5e54-9e5f-1b8e61b687f6
+		summarizeBy: sum
+		sourceColumn: ForecastPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualConsumedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 492e1110-20c5-572b-932b-2b02902918a7
+		summarizeBy: sum
+		sourceColumn: ActualConsumedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column RequestedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 38ac6654-7310-5bfa-9669-b84ea947b21e
+		summarizeBy: sum
+		sourceColumn: RequestedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnfulfilledPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8942ed69-d6c0-5d59-af52-240c870c1081
+		summarizeBy: sum
+		sourceColumn: UnfulfilledPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard1_Hospital_Forecast_Actual = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard1_Hospital_Forecast_Actual.csv") else File.Contents(DataFolder & "Dashboard1_Hospital_Forecast_Actual.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Month", type date}, {"TherapeuticCategory", type text}, {"ForecastPacks", Int64.Type}, {"ActualConsumedPacks", Int64.Type}, {"RequestedPacks", Int64.Type}, {"UnfulfilledPacks", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

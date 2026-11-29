@@ -3,7 +3,7 @@
   choose_path --(refresh_no = 0)--> seed_historical ------------------------------\\
               \\--(refresh_no = 1,2)--> oversampling[sales|hospital|master] ---------+--> wait_for_files
   wait_for_files -> ingestion[master|sales|hospital] -> validate -> transform_load
-                 -> query_layer[optimise -> benchmark] -> storage_metrics -> end
+                 -> query_layer[optimise -> benchmark] -> storage_metrics -> bi_export -> end
 
 Trigger with config {"refresh_no": 0}  (initial historical load),  then 1, then 2 (refreshes).
 All business logic lives in include/sdi/*; this file only wires tasks together (modular DAG).
@@ -203,12 +203,26 @@ def sdi_phase1_pipeline():
         finally:
             wh.close(); db.close()
 
+    # ---------------------------------------------------------------- BI layer (Milestone 2)
+    @task
+    def bi_export():
+        """Export the Power BI dashboard tables from the data mart (Power BI Refresh then shows this batch)."""
+        config, generator, ingestion, query_layer, transform, validation, Db, DuckWarehouse = _sdi()
+        from sdi import bi_export as bi
+        db, wh = Db(config.STAGING_DSN), DuckWarehouse(config.DUCKDB_PATH)
+        try:
+            res = bi.export(wh, config.BI_DIR)
+            _log_stage(db, "bi_export", "success", res)
+            return res
+        finally:
+            wh.close(); db.close()
+
     end = EmptyOperator(task_id="end")
 
     seed = seed_historical()
     init_infrastructure() >> choose_path >> [seed, oversampling]
     [seed, oversampling] >> wait_for_files >> ingestion_group >> validate_data() >> transform_load() \
-        >> query_group >> storage_metrics() >> end
+        >> query_group >> storage_metrics() >> bi_export() >> end
 
 
 sdi_phase1_pipeline()

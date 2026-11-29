@@ -16,3 +16,4 @@ done
 echo "RUN $RUN -> $S"
 airflow tasks states-for-dag-run sdi_phase1_pipeline "$RUN" -o plain 2>/dev/null | awk 'NR>1 {print $3, $4}'
 [ "$S" = success ]
+cp -f ~/sdi-pipeline/data/bi/*.csv /mnt/c/SDI_BI_Dashboard/data/current/

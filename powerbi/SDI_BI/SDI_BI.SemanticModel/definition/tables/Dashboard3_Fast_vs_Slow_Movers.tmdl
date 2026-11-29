@@ -1,0 +1,123 @@
+table Dashboard3_Fast_vs_Slow_Movers
+	lineageTag: 522dd812-1085-52dc-a780-c08dea459e1b
+
+	measure 'Cold Chain SKUs' = CALCULATE(COUNTROWS(Dashboard3_Fast_vs_Slow_Movers), Dashboard3_Fast_vs_Slow_Movers[StorageSLA] = "Cold chain (2 to 8 C)")
+		formatString: 0
+		lineageTag: df0c6de7-788d-510f-85e4-913acf5a3721
+
+	measure 'Avg Shelf Days (Cold Chain)' = CALCULATE(AVERAGE(Dashboard3_Fast_vs_Slow_Movers[AvgShelfDays]), Dashboard3_Fast_vs_Slow_Movers[StorageSLA] = "Cold chain (2 to 8 C)")
+		formatString: 0.0
+		lineageTag: bdd756b6-0458-5e04-9f7b-43b3e049462d
+
+	measure 'Avg Shelf Days (Room Temp)' = CALCULATE(AVERAGE(Dashboard3_Fast_vs_Slow_Movers[AvgShelfDays]), Dashboard3_Fast_vs_Slow_Movers[StorageSLA] <> "Cold chain (2 to 8 C)")
+		formatString: 0.0
+		lineageTag: b28f250a-9508-5663-9b8a-2c358ae79a6e
+
+	measure 'Cold Chain Share of Packs' = DIVIDE(CALCULATE(SUM(Dashboard3_Fast_vs_Slow_Movers[PacksSold]), Dashboard3_Fast_vs_Slow_Movers[StorageSLA] = "Cold chain (2 to 8 C)"), SUM(Dashboard3_Fast_vs_Slow_Movers[PacksSold]))
+		formatString: 0.0%
+		lineageTag: 10ec1e6a-df11-5520-bc77-c6c0434d45a2
+
+	column Rank
+		dataType: int64
+		formatString: #,0
+		lineageTag: 42b64083-f627-59f7-980a-4a8fa248dd27
+		summarizeBy: none
+		sourceColumn: Rank
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		lineageTag: 8e1fd7c5-6c4c-575b-8b82-a3d74c88e836
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedicineName
+		dataType: string
+		lineageTag: 0a5e74a0-28ba-5484-9dcd-85cc73b9056a
+		summarizeBy: none
+		sourceColumn: MedicineName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TherapeuticClass
+		dataType: string
+		lineageTag: 70ec575f-df21-5842-8a7e-12b2ecbb4828
+		summarizeBy: none
+		sourceColumn: TherapeuticClass
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiseaseCategory
+		dataType: string
+		lineageTag: 098d70bd-848b-5382-8690-8381200dd8ee
+		summarizeBy: none
+		sourceColumn: DiseaseCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column StorageSLA
+		dataType: string
+		lineageTag: cb4d865e-b076-5661-aa5a-b9ca42904430
+		summarizeBy: none
+		sourceColumn: StorageSLA
+
+		annotation SummarizationSetBy = Automatic
+
+	column VelocityClass
+		dataType: string
+		lineageTag: 2a332cc0-c092-5644-ae8e-8dd1324df58d
+		summarizeBy: none
+		sourceColumn: VelocityClass
+
+		annotation SummarizationSetBy = Automatic
+
+	column PacksSold
+		dataType: int64
+		formatString: #,0
+		lineageTag: 91996781-26c0-5de0-9c44-a6b7bc345b6f
+		summarizeBy: sum
+		sourceColumn: PacksSold
+
+		annotation SummarizationSetBy = Automatic
+
+	column NetSalesUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9fa62246-9770-5204-b1dc-cb0a49eea292
+		summarizeBy: sum
+		sourceColumn: NetSalesUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgShelfDays
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c2dac34e-71d8-5752-b9cd-4808228d99f4
+		summarizeBy: average
+		sourceColumn: AvgShelfDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column NearExpiryPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a360903e-6a77-5471-bbe1-8d323eb55456
+		summarizeBy: average
+		sourceColumn: NearExpiryPct
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard3_Fast_vs_Slow_Movers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard3_Fast_vs_Slow_Movers.csv") else File.Contents(DataFolder & "Dashboard3_Fast_vs_Slow_Movers.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Rank", Int64.Type}, {"SKU", type text}, {"MedicineName", type text}, {"TherapeuticClass", type text}, {"DiseaseCategory", type text}, {"StorageSLA", type text}, {"VelocityClass", type text}, {"PacksSold", Int64.Type}, {"NetSalesUSD", type number}, {"AvgShelfDays", type number}, {"NearExpiryPct", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

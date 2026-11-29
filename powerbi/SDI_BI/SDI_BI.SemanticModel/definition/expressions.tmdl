@@ -1,0 +1,4 @@
+expression DataFolder = "http://localhost:8765/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 4e32de83-7331-5255-a166-333fec1d099f
+
+	annotation PBI_ResultType = Text

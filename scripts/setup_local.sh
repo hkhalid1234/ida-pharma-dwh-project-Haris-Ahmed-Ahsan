@@ -1,20 +1,28 @@
 #!/usr/bin/env bash
-# One-time local setup (no Docker): Python 3.11 venv with Airflow 2.10.5 + Postgres 16 databases.
-# Needs: Homebrew, uv (https://docs.astral.sh/uv/).   Usage: bash scripts/setup_local.sh
+# One-time local setup (no Docker): Python 3.11 venv with Airflow 2.10.5 + Postgres databases.
+# Works on macOS (Homebrew) and on Ubuntu / WSL (apt, needs sudo).   Usage: bash scripts/setup_local.sh
 set -e
 cd "$(dirname "$0")/.."
 AF=2.10.5; PY=3.11
 CONSTRAINTS="https://raw.githubusercontent.com/apache/airflow/constraints-${AF}/constraints-${PY}.txt"
 
-brew list postgresql@16 >/dev/null 2>&1 || brew install postgresql@16
-brew services start postgresql@16
-export PATH="/opt/homebrew/opt/postgresql@16/bin:$PATH"
+if [ "$(uname)" = Darwin ]; then
+  brew list postgresql@16 >/dev/null 2>&1 || brew install postgresql@16
+  brew services start postgresql@16
+  export PATH="/opt/homebrew/opt/postgresql@16/bin:$PATH"
+  PSQL="psql -d postgres"
+else   # Ubuntu / WSL
+  command -v psql >/dev/null 2>&1 || { sudo apt-get update && sudo apt-get install -y postgresql curl gzip; }
+  sudo service postgresql start
+  PSQL="sudo -u postgres psql -d postgres"
+fi
 until pg_isready -q -h localhost; do sleep 1; done
-psql -d postgres -tc "SELECT 1 FROM pg_roles WHERE rolname='sdi'"     | grep -q 1 || psql -d postgres -c "CREATE ROLE sdi LOGIN PASSWORD 'sdi'"
-psql -d postgres -tc "SELECT 1 FROM pg_database WHERE datname='staging'" | grep -q 1 || psql -d postgres -c "CREATE DATABASE staging OWNER sdi"
-psql -d postgres -tc "SELECT 1 FROM pg_roles WHERE rolname='airflow'" | grep -q 1 || psql -d postgres -c "CREATE ROLE airflow LOGIN PASSWORD 'airflow'"
-psql -d postgres -tc "SELECT 1 FROM pg_database WHERE datname='airflow'" | grep -q 1 || psql -d postgres -c "CREATE DATABASE airflow OWNER airflow"
+$PSQL -tc "SELECT 1 FROM pg_roles WHERE rolname='sdi'"        | grep -q 1 || $PSQL -c "CREATE ROLE sdi LOGIN PASSWORD 'sdi'"
+$PSQL -tc "SELECT 1 FROM pg_database WHERE datname='staging'" | grep -q 1 || $PSQL -c "CREATE DATABASE staging OWNER sdi"
+$PSQL -tc "SELECT 1 FROM pg_roles WHERE rolname='airflow'"    | grep -q 1 || $PSQL -c "CREATE ROLE airflow LOGIN PASSWORD 'airflow'"
+$PSQL -tc "SELECT 1 FROM pg_database WHERE datname='airflow'" | grep -q 1 || $PSQL -c "CREATE DATABASE airflow OWNER airflow"
 
+command -v uv >/dev/null 2>&1 || { curl -LsSf https://astral.sh/uv/install.sh | sh; export PATH="$HOME/.local/bin:$PATH"; }
 [ -d .venv ] || uv venv --python "$PY" .venv
 uv pip install --python .venv/bin/python "apache-airflow[postgres]==${AF}" -r requirements.txt --constraint "$CONSTRAINTS"
 
