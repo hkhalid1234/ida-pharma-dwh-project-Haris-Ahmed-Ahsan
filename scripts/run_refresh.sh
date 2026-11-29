@@ -15,5 +15,8 @@ while true; do
 done
 echo "RUN $RUN -> $S"
 airflow tasks states-for-dag-run sdi_phase1_pipeline "$RUN" -o plain 2>/dev/null | awk 'NR>1 {print $3, $4}'
-[ "$S" = success ]
-cp -f ~/sdi-pipeline/data/bi/*.csv /mnt/c/SDI_BI_Dashboard/data/current/
+[ "$S" = success ] || exit 1
+# Optional: on a Windows PC with WSL, also copy the dashboard CSVs into C:\SDI_BI_Dashboard if that folder exists
+D=/mnt/c/SDI_BI_Dashboard/data/current
+[ -d "$D" ] && cp -f "$(dirname "$0")/../data/bi/"*.csv "$D/"
+exit 0
