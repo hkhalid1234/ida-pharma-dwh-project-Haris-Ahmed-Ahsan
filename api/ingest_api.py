@@ -1,17 +1,29 @@
 """Minimal ingestion API (FastAPI).  Run:  uvicorn api.ingest_api:app --port 8000
   POST /files   - upload a CSV into the landing zone (name must follow <source>__<batch>.csv)
   POST /ingest  - load everything pending in the landing zone into staging
+  Both take ?mart=sdi (default, Phase 1 sales/demand files) or ?mart=ier (Phase 2 manufacturing,
+  delivery, warehouse and master files, landing zone data/ier_incoming).
   GET  /health  - liveness
 Airflow/file-watcher do the same work automatically; the API is the manual/external entry point."""
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "include"))
-from fastapi import FastAPI, File, HTTPException, UploadFile  # noqa: E402
+from fastapi import FastAPI, File, HTTPException, Query, UploadFile  # noqa: E402
 from fastapi.responses import HTMLResponse
 
 from sdi import config, ingestion  # noqa: E402
 from sdi.db import Db  # noqa: E402
+from ier import config as ier_config, ingestion as ier_ingestion  # noqa: E402
+from ier.db import Db as IerDb  # noqa: E402
+
+MARTS = {"sdi": (config, ingestion, Db), "ier": (ier_config, ier_ingestion, IerDb)}
+
+
+def _mart(name: str):
+    if name not in MARTS:
+        raise HTTPException(400, f"unknown mart {name!r}; use one of {list(MARTS)}")
+    return MARTS[name]
 
 app = FastAPI(title="SDI Pipeline & Ingestion Portal")
 
@@ -99,21 +111,23 @@ def health():
 
 
 @app.post("/files")
-async def upload(file: UploadFile = File(...)):
-    target = config.INCOMING_DIR / Path(file.filename).name
-    if ingestion.source_stem(target) is None:
-        raise HTTPException(400, f"unknown source file; expected one of {list(config.SOURCES)}")
-    config.INCOMING_DIR.mkdir(parents=True, exist_ok=True)
+async def upload(file: UploadFile = File(...), mart: str = Query("sdi")):
+    cfg, ing, _ = _mart(mart)
+    target = cfg.INCOMING_DIR / Path(file.filename).name
+    if ing.source_stem(target) is None:
+        raise HTTPException(400, f"unknown source file; expected one of {list(cfg.SOURCES)}")
+    cfg.INCOMING_DIR.mkdir(parents=True, exist_ok=True)
     target.write_bytes(await file.read())
-    return {"stored": target.name}
+    return {"mart": mart, "stored": target.name}
 
 
 @app.post("/ingest")
-def ingest():
-    db = Db(config.STAGING_DSN)
+def ingest(mart: str = Query("sdi")):
+    cfg, ing, DbCls = _mart(mart)
+    db = DbCls(cfg.STAGING_DSN)
     try:
-        ingestion.ensure_ops_tables(db)
-        return {"loaded": ingestion.ingest_pending(db, config.INCOMING_DIR, archive_dir=config.ARCHIVE_DIR)}
+        ing.ensure_ops_tables(db)
+        return {"mart": mart, "loaded": ing.ingest_pending(db, cfg.INCOMING_DIR, archive_dir=cfg.ARCHIVE_DIR)}
     except RuntimeError as exc:
         raise HTTPException(500, str(exc))
     finally:

@@ -19,3 +19,4 @@ data/warehouse/*.duckdb.wal
 *.db
 data/*.db
 docs/DEMO_VIDEO_SCRIPT.md
+data/ier_bi/history/
