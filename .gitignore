@@ -5,8 +5,11 @@ __pycache__/
 data/raw/05_pharmacy_sales_data.csv
 data/incoming/*.csv
 data/archive/*.csv
+data/ier_incoming/*.csv
+data/ier_archive/*.csv
 data/warehouse/*.duckdb
 data/parquet/*
+data/ier_parquet/*
 !data/**/.gitkeep
 
 .venv/
