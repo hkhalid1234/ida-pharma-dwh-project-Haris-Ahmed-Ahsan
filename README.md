@@ -27,6 +27,50 @@ Oversampling -> Ingestion (file-watcher) -> Postgres staging/ODS + validation ->
 
 - **Demo Video:** [`Milestone 1 Demo.mp4`](Milestone%201%20Demo.mp4) (Milestone 1 Demo)
 
+## Milestone 2 Deliverables (Phase 1 SDI BI)
+
+| Deliverable | File / Location |
+| :--- | :--- |
+| Report | [`Milestone.2.SDI.BI.Report.pdf`](Milestone.2.SDI.BI.Report.pdf) |
+| Excel | [`Milestone.2.SDI.BI.Excel.xlsx`](Milestone.2.SDI.BI.Excel.xlsx) |
+| Video | [`Milestone.2.SDI.BI.Video.mp4`](Milestone.2.SDI.BI.Video.mp4) |
+| Code | `bi_export` task in [`dags/sdi_phase1_dag.py`](dags/sdi_phase1_dag.py), [`include/sdi/bi_export.py`](include/sdi/bi_export.py), Power BI project [`powerbi/SDI_BI/`](powerbi/SDI_BI/) |
+
+## Milestone 3 Deliverables (Phase 2: Inventory, Expiry & Replenishment)
+
+| Deliverable | File / Location |
+| :--- | :--- |
+| Report | [`Milestone.3.Report.pdf`](Milestone.3.Report.pdf) |
+| Excel (DWH) | [`Milestone.3.IER.DWH.Excel.xlsx`](Milestone.3.IER.DWH.Excel.xlsx) |
+| Excel (BI) | [`Milestone.3.IER.BI.Excel.xlsx`](Milestone.3.IER.BI.Excel.xlsx) |
+| Video | `Milestone.3.IER.DWH.BI.Video` (repo root) |
+| Code | DAG [`dags/ier_phase2_dag.py`](dags/ier_phase2_dag.py), logic and SQL in [`include/ier/`](include/ier/), ingestion API [`api/ingest_api.py`](api/ingest_api.py) (`?mart=ier`), Power BI project [`powerbi/IER_BI/`](powerbi/IER_BI/), test [`tests/test_ier_pipeline.py`](tests/test_ier_pipeline.py) |
+
+```
+Oversampling (02, 03, 04 + master) -> Ingestion (file-watcher sensor / API) -> Postgres staging + validation
+  -> Transform (SCD 1/2, 3 junk dims, role-playing DimDate) -> DuckDB fact constellation
+     (FactWarehouseInventory daily snapshot, FactManufacturerDelivery, FactManufacturing)
+  -> Query layer (indexes, monthly summary tables, Parquet partitioned by SnapshotDate, timed queries)
+  -> storage metrics -> bi_export (dashboard tables + pipeline monitoring tables) -> Power BI (3 pages)
+```
+
+Run it (after the one-time setup and `start_airflow.sh` below):
+```bash
+bash scripts/serve_ier_bi.sh
+```
+```bash
+bash scripts/reset_ier_pipeline.sh && bash scripts/run_ier_refresh.sh 0
+```
+```bash
+bash scripts/run_ier_refresh.sh 1
+```
+```bash
+bash scripts/run_ier_refresh.sh 2
+```
+Open `powerbi/IER_BI/IER_BI.pbip` in Power BI Desktop and press Refresh after each run (it reads
+`http://localhost:8766/`). Expected after refresh 2: 120,914 warehouse snapshot rows, data up to 28 Feb 2026.
+Test without Airflow: `.venv/bin/python tests/test_ier_pipeline.py`.
+
 ## Repository layout
 | Path | Purpose |
 |---|---|
