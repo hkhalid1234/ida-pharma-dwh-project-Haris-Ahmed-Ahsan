@@ -6,12 +6,15 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["DataFolder","Dashboard1_Warehouse_Stockout_Overstock","Dashboard2_Near_Expiry_Risk_Matrix","Dashboard3_FEFO_Compliance_Replenishment","Dashboard3_Manufacturing_Yield_Summary","Refresh_Log"]
+annotation PBI_QueryOrder = ["DataFolder","Dashboard1_Warehouse_Stockout_Overstock","Dashboard2_Near_Expiry_Risk_Matrix","Dashboard3_FEFO_Compliance_Replenishment","Dashboard3_Manufacturing_Yield_Summary","Refresh_Log","DE_Batch_Ingestion","DE_Query_Performance","DE_Storage"]
 
 ref table Dashboard1_Warehouse_Stockout_Overstock
 ref table Dashboard2_Near_Expiry_Risk_Matrix
 ref table Dashboard3_FEFO_Compliance_Replenishment
 ref table Dashboard3_Manufacturing_Yield_Summary
 ref table Refresh_Log
+ref table DE_Batch_Ingestion
+ref table DE_Query_Performance
+ref table DE_Storage
 
 ref cultureInfo en-US

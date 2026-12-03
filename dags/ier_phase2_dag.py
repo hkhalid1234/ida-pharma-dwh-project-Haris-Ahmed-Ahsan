@@ -234,6 +234,7 @@ def ier_phase2_pipeline():
         db, wh = Db(config.STAGING_DSN), DuckWarehouse(config.DUCKDB_PATH)
         try:
             res = bi.export(wh, config.BI_DIR)
+            res["pipeline_monitoring"] = bi.export_ops(db, config.BI_DIR, res["latest_batch"])
             _log_stage(db, "bi_export", "success", res)
             return res
         finally:

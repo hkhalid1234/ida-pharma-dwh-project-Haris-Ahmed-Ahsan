@@ -1,0 +1,70 @@
+table DE_Storage
+	lineageTag: 9605c0f1-e291-5e38-a93c-10f5785b905b
+
+	measure 'DuckDB Size (MB)' = CALCULATE(SUM(DE_Storage[LatestSizeMB]), DE_Storage[ObjectName] = "DuckDB file (whole IER mart)")
+		formatString: 0.0
+		lineageTag: 7d38a8ac-9f18-5324-a169-f5ed1978657f
+
+	column Layer
+		dataType: string
+		lineageTag: e8cc9f01-1a9e-57a3-8e67-14c814bcf368
+		summarizeBy: none
+		sourceColumn: Layer
+
+		annotation SummarizationSetBy = Automatic
+
+	column ObjectName
+		dataType: string
+		lineageTag: 8df16f47-64e3-5346-b8bc-bd21b6b4493e
+		summarizeBy: none
+		sourceColumn: ObjectName
+
+		annotation SummarizationSetBy = Automatic
+
+	column RowsINIT
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7140b63f-e673-5557-bb50-1b75b9d602ca
+		summarizeBy: none
+		sourceColumn: RowsINIT
+
+		annotation SummarizationSetBy = Automatic
+
+	column RowsR01
+		dataType: int64
+		formatString: #,0
+		lineageTag: d0689bc3-465e-578b-9242-08f48719e80a
+		summarizeBy: none
+		sourceColumn: RowsR01
+
+		annotation SummarizationSetBy = Automatic
+
+	column RowsR02
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5b5be455-1acc-50ae-90c6-b322971abf46
+		summarizeBy: none
+		sourceColumn: RowsR02
+
+		annotation SummarizationSetBy = Automatic
+
+	column LatestSizeMB
+		dataType: double
+		formatString: 0.00
+		lineageTag: f959d4c8-c942-5db2-a773-44dc967a4b9c
+		summarizeBy: none
+		sourceColumn: LatestSizeMB
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DE_Storage = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "DE_Storage.csv") else File.Contents(DataFolder & "DE_Storage.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Layer", type text}, {"ObjectName", type text}, {"RowsINIT", Int64.Type}, {"RowsR01", Int64.Type}, {"RowsR02", Int64.Type}, {"LatestSizeMB", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

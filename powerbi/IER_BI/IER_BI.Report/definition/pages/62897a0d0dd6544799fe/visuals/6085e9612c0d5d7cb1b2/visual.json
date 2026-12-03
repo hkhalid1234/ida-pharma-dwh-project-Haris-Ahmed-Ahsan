@@ -1,0 +1,196 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "6085e9612c0d5d7cb1b2",
+  "position": {
+    "x": 935,
+    "y": 665,
+    "z": 15000,
+    "width": 965,
+    "height": 300,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Batch_Ingestion"
+                    }
+                  },
+                  "Property": "BatchID"
+                }
+              },
+              "queryRef": "DE_Batch_Ingestion.BatchID",
+              "nativeQueryRef": "Batch",
+              "displayName": "Batch"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Batch_Ingestion"
+                    }
+                  },
+                  "Property": "SourceFile"
+                }
+              },
+              "queryRef": "DE_Batch_Ingestion.SourceFile",
+              "nativeQueryRef": "Source file",
+              "displayName": "Source file"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Batch_Ingestion"
+                    }
+                  },
+                  "Property": "RowsLoaded"
+                }
+              },
+              "queryRef": "DE_Batch_Ingestion.RowsLoaded",
+              "nativeQueryRef": "Rows loaded",
+              "displayName": "Rows loaded"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Batch_Ingestion"
+                    }
+                  },
+                  "Property": "RowsRejected"
+                }
+              },
+              "queryRef": "DE_Batch_Ingestion.RowsRejected",
+              "nativeQueryRef": "Rows rejected",
+              "displayName": "Rows rejected"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Batch_Ingestion"
+                    }
+                  },
+                  "Property": "LoadSeconds"
+                }
+              },
+              "queryRef": "DE_Batch_Ingestion.LoadSeconds",
+              "nativeQueryRef": "Load time (s)",
+              "displayName": "Load time (s)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Batch_Ingestion"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "DE_Batch_Ingestion.Status",
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Ingestion log: one row per file per refresh'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

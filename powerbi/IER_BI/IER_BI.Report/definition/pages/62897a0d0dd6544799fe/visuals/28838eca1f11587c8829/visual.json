@@ -1,0 +1,196 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "28838eca1f11587c8829",
+  "position": {
+    "x": 20,
+    "y": 665,
+    "z": 14000,
+    "width": 900,
+    "height": 395,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Storage"
+                    }
+                  },
+                  "Property": "Layer"
+                }
+              },
+              "queryRef": "DE_Storage.Layer",
+              "nativeQueryRef": "Layer",
+              "displayName": "Layer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Storage"
+                    }
+                  },
+                  "Property": "ObjectName"
+                }
+              },
+              "queryRef": "DE_Storage.ObjectName",
+              "nativeQueryRef": "Object",
+              "displayName": "Object"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Storage"
+                    }
+                  },
+                  "Property": "RowsINIT"
+                }
+              },
+              "queryRef": "DE_Storage.RowsINIT",
+              "nativeQueryRef": "Rows after INIT",
+              "displayName": "Rows after INIT"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Storage"
+                    }
+                  },
+                  "Property": "RowsR01"
+                }
+              },
+              "queryRef": "DE_Storage.RowsR01",
+              "nativeQueryRef": "Rows after R01",
+              "displayName": "Rows after R01"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Storage"
+                    }
+                  },
+                  "Property": "RowsR02"
+                }
+              },
+              "queryRef": "DE_Storage.RowsR02",
+              "nativeQueryRef": "Rows after R02",
+              "displayName": "Rows after R02"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Storage"
+                    }
+                  },
+                  "Property": "LatestSizeMB"
+                }
+              },
+              "queryRef": "DE_Storage.LatestSizeMB",
+              "nativeQueryRef": "Size (MB)",
+              "displayName": "Size (MB)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Storage growth per refresh (rows) and size on disk (MB)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

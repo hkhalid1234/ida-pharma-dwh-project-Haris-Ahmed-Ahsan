@@ -1,0 +1,98 @@
+table DE_Query_Performance
+	lineageTag: 083161ce-d9a1-586f-a1b1-5d01b757bb60
+
+	measure 'Query Count' = SUM(DE_Query_Performance[Executions])
+		formatString: #,0
+		lineageTag: 462652cf-5ad9-5abc-871c-b811c9149917
+
+	measure 'Avg Query Time (ms)' = DIVIDE(SUM(DE_Query_Performance[TotalMs]), SUM(DE_Query_Performance[Executions]))
+		formatString: 0.00
+		lineageTag: 14d46ea1-400f-5064-972b-069f682faf54
+
+	measure 'Query Error Rate %' = DIVIDE(SUM(DE_Query_Performance[FailedQueries]), SUM(DE_Query_Performance[Executions]))
+		formatString: 0.0%
+		lineageTag: 2d16f8e7-3a55-5ef7-9934-0a66eab2fc71
+
+	measure 'Failed Queries' = SUM(DE_Query_Performance[FailedQueries])
+		formatString: #,0
+		lineageTag: 35091dc8-4309-5486-8f94-f0dee29abbe8
+
+	column BatchID
+		dataType: string
+		lineageTag: 737c4932-ed2d-5b4f-9845-45077eaaced6
+		summarizeBy: none
+		sourceColumn: BatchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column QueryID
+		dataType: string
+		lineageTag: 2bd3a2c4-27a5-50c7-a62b-fddd96f317ec
+		summarizeBy: none
+		sourceColumn: QueryID
+
+		annotation SummarizationSetBy = Automatic
+
+	column QueryName
+		dataType: string
+		lineageTag: 3754d25a-e8eb-5bc7-8679-a3a3d8215991
+		summarizeBy: none
+		sourceColumn: QueryName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Variant
+		dataType: string
+		lineageTag: 6f029d92-f064-5ae0-a2d5-f03d937a4e64
+		summarizeBy: none
+		sourceColumn: Variant
+
+		annotation SummarizationSetBy = Automatic
+
+	column Executions
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1c9c6470-3bc2-5551-9555-58ab8f639738
+		summarizeBy: none
+		sourceColumn: Executions
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalMs
+		dataType: double
+		formatString: 0.00
+		lineageTag: f6760b68-c3b5-5f43-a3c5-c0d43d8c86b4
+		summarizeBy: none
+		sourceColumn: TotalMs
+
+		annotation SummarizationSetBy = Automatic
+
+	column FailedQueries
+		dataType: int64
+		formatString: #,0
+		lineageTag: bfc879dd-3c02-5e0b-ae75-870e55d43a3f
+		summarizeBy: none
+		sourceColumn: FailedQueries
+
+		annotation SummarizationSetBy = Automatic
+
+	column RowsReturned
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1ded561a-bc9e-52b6-9023-5a633fed4a61
+		summarizeBy: none
+		sourceColumn: RowsReturned
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DE_Query_Performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "DE_Query_Performance.csv") else File.Contents(DataFolder & "DE_Query_Performance.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"BatchID", type text}, {"QueryID", type text}, {"QueryName", type text}, {"Variant", type text}, {"Executions", Int64.Type}, {"TotalMs", type number}, {"FailedQueries", Int64.Type}, {"RowsReturned", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

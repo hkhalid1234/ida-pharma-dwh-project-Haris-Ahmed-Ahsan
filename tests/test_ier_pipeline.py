@@ -80,6 +80,16 @@ def main():
     bench = query_layer.run_benchmark(wh, db, "ier_testrun", repeats=2)
     print("Benchmark avg ms:", bench["avg_ms"])
     assert bench["mismatches"] == [], bench["mismatches"]
+
+    # Pipeline monitoring export (ops_* logs -> CSVs for the Power BI data engineering page)
+    db.execute("INSERT INTO ops_pipeline_runs VALUES ({ph},{ph},{ph},{ph},{ph},{ph})",
+               ("testrun", 2, "ier:benchmark", "success", "{}", ingestion.now()))
+    query_layer.collect_storage_metrics(db, wh, None, None)
+    ops = bi_export.export_ops(db, tmp / "ier_bi", "R02")
+    print("Pipeline monitoring export:", ops)
+    ing_df = pd.read_csv(tmp / "ier_bi" / "DE_Batch_Ingestion.csv")
+    assert set(ing_df["BatchID"]) == {"INIT", "R01", "R02"} and (ing_df["Status"] == "success").all()
+    assert ops["DE_Query_Performance"] == 12
     print("ALL IER UNIT TESTS PASSED")
 
 
