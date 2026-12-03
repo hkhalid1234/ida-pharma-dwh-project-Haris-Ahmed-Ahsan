@@ -1,0 +1,122 @@
+table Dashboard3_Manufacturing_Yield_Summary
+	lineageTag: 39c482cd-7694-554d-ad8a-cd0946163350
+
+	measure 'Manufacturing Yield %' = DIVIDE(SUM(Dashboard3_Manufacturing_Yield_Summary[ReleasedPacks]), SUM(Dashboard3_Manufacturing_Yield_Summary[PlannedPacks]))
+		formatString: 0.0%
+		lineageTag: 283fba7d-2b06-5fcc-a060-2d7855277763
+
+	measure 'Total Released Packs' = SUM(Dashboard3_Manufacturing_Yield_Summary[ReleasedPacks])
+		formatString: #,0
+		lineageTag: adc6c2c0-bea5-5809-9ea1-9918b0357ef8
+
+	measure 'Total Rejected Packs' = SUM(Dashboard3_Manufacturing_Yield_Summary[RejectedPacks])
+		formatString: #,0
+		lineageTag: 50db656a-2682-5594-a230-a7b3f83937b4
+
+	column Month
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: afcb70a4-58fc-57cf-955a-83fba2b5af16
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlantID
+		dataType: string
+		lineageTag: 4c1f1755-343c-5f81-8a36-5e28a208851e
+		summarizeBy: none
+		sourceColumn: PlantID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlantName
+		dataType: string
+		lineageTag: bba0d153-b52b-5051-b86f-435249bf9bb4
+		summarizeBy: none
+		sourceColumn: PlantName
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlantRegion
+		dataType: string
+		lineageTag: 4a264676-297d-53b8-a2e0-69fafd1af5ad
+		summarizeBy: none
+		sourceColumn: PlantRegion
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchesProduced
+		dataType: int64
+		formatString: #,0
+		lineageTag: ff6c1ef4-f73f-5b4f-9308-72c8020cfb13
+		summarizeBy: sum
+		sourceColumn: BatchesProduced
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlannedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4cb027cd-bfc9-598c-b581-e2abf23092d4
+		summarizeBy: sum
+		sourceColumn: PlannedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9903800b-c67b-5381-af69-08cddae71907
+		summarizeBy: sum
+		sourceColumn: ActualPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReleasedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: b1841c71-5d10-5f4b-9e43-a502e20b323c
+		summarizeBy: sum
+		sourceColumn: ReleasedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column RejectedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: c3048b41-5103-5ea4-9835-cd0a7a8fde37
+		summarizeBy: sum
+		sourceColumn: RejectedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalDelayDays
+		dataType: int64
+		formatString: #,0
+		lineageTag: 746fe238-dc6a-585b-8779-d2a19288d1a7
+		summarizeBy: sum
+		sourceColumn: TotalDelayDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalMfgCostUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fd0bc70e-bcf0-512c-b854-c16fbc2d70c8
+		summarizeBy: sum
+		sourceColumn: TotalMfgCostUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard3_Manufacturing_Yield_Summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard3_Manufacturing_Yield_Summary.csv") else File.Contents(DataFolder & "Dashboard3_Manufacturing_Yield_Summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Month", type date}, {"PlantID", type text}, {"PlantName", type text}, {"PlantRegion", type text}, {"BatchesProduced", Int64.Type}, {"PlannedPacks", Int64.Type}, {"ActualPacks", Int64.Type}, {"ReleasedPacks", Int64.Type}, {"RejectedPacks", Int64.Type}, {"TotalDelayDays", Int64.Type}, {"TotalMfgCostUSD", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

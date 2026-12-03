@@ -1,0 +1,322 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "18387607f0495624a88b",
+  "position": {
+    "x": 20,
+    "y": 675,
+    "z": 11000,
+    "width": 1250,
+    "height": 385,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Near_Expiry_Risk_Matrix"
+                    }
+                  },
+                  "Property": "WarehouseLotID"
+                }
+              },
+              "queryRef": "Dashboard2_Near_Expiry_Risk_Matrix.WarehouseLotID",
+              "nativeQueryRef": "Lot ID",
+              "displayName": "Lot ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Near_Expiry_Risk_Matrix"
+                    }
+                  },
+                  "Property": "WarehouseName"
+                }
+              },
+              "queryRef": "Dashboard2_Near_Expiry_Risk_Matrix.WarehouseName",
+              "nativeQueryRef": "Warehouse",
+              "displayName": "Warehouse"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Near_Expiry_Risk_Matrix"
+                    }
+                  },
+                  "Property": "MedicineName"
+                }
+              },
+              "queryRef": "Dashboard2_Near_Expiry_Risk_Matrix.MedicineName",
+              "nativeQueryRef": "Medicine",
+              "displayName": "Medicine"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Near_Expiry_Risk_Matrix"
+                    }
+                  },
+                  "Property": "StorageSLA"
+                }
+              },
+              "queryRef": "Dashboard2_Near_Expiry_Risk_Matrix.StorageSLA",
+              "nativeQueryRef": "Storage SLA",
+              "displayName": "Storage SLA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Near_Expiry_Risk_Matrix"
+                    }
+                  },
+                  "Property": "ExpiryBucket"
+                }
+              },
+              "queryRef": "Dashboard2_Near_Expiry_Risk_Matrix.ExpiryBucket",
+              "nativeQueryRef": "Risk Window",
+              "displayName": "Risk Window"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Near_Expiry_Risk_Matrix"
+                    }
+                  },
+                  "Property": "DaysToExpiry"
+                }
+              },
+              "queryRef": "Dashboard2_Near_Expiry_Risk_Matrix.DaysToExpiry",
+              "nativeQueryRef": "Days Left",
+              "displayName": "Days Left"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Near_Expiry_Risk_Matrix"
+                    }
+                  },
+                  "Property": "ClosingPacks"
+                }
+              },
+              "queryRef": "Dashboard2_Near_Expiry_Risk_Matrix.ClosingPacks",
+              "nativeQueryRef": "Closing Packs",
+              "displayName": "Closing Packs"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Near_Expiry_Risk_Matrix"
+                    }
+                  },
+                  "Property": "AtRiskValueUSD"
+                }
+              },
+              "queryRef": "Dashboard2_Near_Expiry_Risk_Matrix.AtRiskValueUSD",
+              "nativeQueryRef": "At-Risk Value (USD)",
+              "displayName": "At-Risk Value (USD)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard2_Near_Expiry_Risk_Matrix"
+                  }
+                },
+                "Property": "DaysToExpiry"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Near-expiry action matrix (lots <=180 days to expiry)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d1873f6aafe65adaa150",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dashboard2_Near_Expiry_Risk_Matrix"
+              }
+            },
+            "Property": "BucketOrder"
+          }
+        },
+        "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "d",
+              "Entity": "Dashboard2_Near_Expiry_Risk_Matrix",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "d"
+                          }
+                        },
+                        "Property": "BucketOrder"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "1L"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "2L"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "3L"
+                        }
+                      }
+                    ],
+                    [
+                      {
+                        "Literal": {
+                          "Value": "4L"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

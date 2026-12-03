@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "57f07b94e4265eca9b8b",
+  "position": {
+    "x": 560,
+    "y": 105,
+    "z": 5000,
+    "width": 255,
+    "height": 120,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Near_Expiry_Risk_Matrix"
+                    }
+                  },
+                  "Property": "At-Risk Value (<=90d)"
+                }
+              },
+              "queryRef": "Dashboard2_Near_Expiry_Risk_Matrix.At-Risk Value (<=90d)",
+              "nativeQueryRef": "Expiry At-Risk <=90d (USD)",
+              "displayName": "Expiry At-Risk <=90d (USD)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,212 @@
+table Dashboard1_Warehouse_Stockout_Overstock
+	lineageTag: 7681a070-a260-58aa-8948-259c0d6c4946
+
+	measure 'Latest Closing Stock' = VAR lastMo = MAX(Dashboard1_Warehouse_Stockout_Overstock[Month]) RETURN CALCULATE(SUM(Dashboard1_Warehouse_Stockout_Overstock[MonthEndClosingPacks]), Dashboard1_Warehouse_Stockout_Overstock[Month] = lastMo)
+		formatString: #,0
+		lineageTag: f45b900c-56e8-52b8-842c-138faf3dd208
+
+	measure 'Latest Bin Capacity' = VAR lastMo = MAX(Dashboard1_Warehouse_Stockout_Overstock[Month]) RETURN CALCULATE(SUM(Dashboard1_Warehouse_Stockout_Overstock[MonthEndAllocatedBinPacks]), Dashboard1_Warehouse_Stockout_Overstock[Month] = lastMo)
+		formatString: #,0
+		lineageTag: 6df66d13-17ed-5ee9-b493-fbad39ae5b2f
+
+	measure 'Latest Inventory Value' = VAR lastMo = MAX(Dashboard1_Warehouse_Stockout_Overstock[Month]) RETURN CALCULATE(SUM(Dashboard1_Warehouse_Stockout_Overstock[MonthEndInventoryValueUSD]), Dashboard1_Warehouse_Stockout_Overstock[Month] = lastMo)
+		formatString: \$#,0
+		lineageTag: 1368da30-c170-5052-a286-7439057fad65
+
+	measure 'Bin Utilization %' = DIVIDE([Latest Closing Stock], [Latest Bin Capacity])
+		formatString: 0.0%
+		lineageTag: 144101a8-4f9e-5460-8728-749d24c592e1
+
+	measure 'Stockout Rate %' = DIVIDE(SUM(Dashboard1_Warehouse_Stockout_Overstock[StockoutEvents]), SUM(Dashboard1_Warehouse_Stockout_Overstock[SnapshotLotDays]))
+		formatString: 0.00%
+		lineageTag: 9a690b19-5fcd-5c03-ab6e-e8b6bea92812
+
+	measure 'Total Stockout Events' = SUM(Dashboard1_Warehouse_Stockout_Overstock[StockoutEvents])
+		formatString: #,0
+		lineageTag: 9d97f885-f11f-54d2-831b-71453539182d
+
+	column Month
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 07789238-42d9-5fd5-8d2f-6ada2a34ed88
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseID
+		dataType: string
+		lineageTag: a68c5519-3b36-5b23-a1d1-92ca4d95c56a
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseName
+		dataType: string
+		lineageTag: 8e05a441-37a5-5081-bb48-ac8d59b61fe2
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 05a8256c-975c-58c2-9556-97d145a740be
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateCode
+		dataType: string
+		lineageTag: 4488d1cd-ac0a-56a6-b1ee-fc4b779c8e2b
+		summarizeBy: none
+		sourceColumn: StateCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 4c126c87-4f7b-5cbd-90cb-13c39ecf3067
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column StorageSLA
+		dataType: string
+		lineageTag: 102091dd-9b56-5653-aa89-245d041191cd
+		summarizeBy: none
+		sourceColumn: StorageSLA
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseCapacityPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 91724fe6-8c20-5827-a2fc-4435c79df531
+		summarizeBy: sum
+		sourceColumn: WarehouseCapacityPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthEndClosingPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 698d93da-5e50-53fd-a457-f6156b461b07
+		summarizeBy: sum
+		sourceColumn: MonthEndClosingPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthEndAvailablePacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: a34d72a4-5b3d-5b04-b268-3f8f5d32f3cb
+		summarizeBy: sum
+		sourceColumn: MonthEndAvailablePacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthEndQuarantinePacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0e65d098-713b-5d2b-b46d-ec10afeb1f83
+		summarizeBy: sum
+		sourceColumn: MonthEndQuarantinePacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthEndAllocatedBinPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 815d1cef-a3d8-5c0e-a680-a01ee6e2ef21
+		summarizeBy: sum
+		sourceColumn: MonthEndAllocatedBinPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthEndInventoryValueUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0b49b642-2c47-57bb-8aa4-3624d374feb1
+		summarizeBy: sum
+		sourceColumn: MonthEndInventoryValueUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column SnapshotLotDays
+		dataType: int64
+		formatString: #,0
+		lineageTag: 576440c5-2c04-5a33-bc17-ecd5a5cb947d
+		summarizeBy: sum
+		sourceColumn: SnapshotLotDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockoutEvents
+		dataType: int64
+		formatString: #,0
+		lineageTag: a0474774-e7c5-5c30-9e86-d85c373c34dc
+		summarizeBy: sum
+		sourceColumn: StockoutEvents
+
+		annotation SummarizationSetBy = Automatic
+
+	column NearExpiryLotDays
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5c3d872f-b825-5850-828f-af9a8b2eae49
+		summarizeBy: sum
+		sourceColumn: NearExpiryLotDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEFOCompliantDays
+		dataType: int64
+		formatString: #,0
+		lineageTag: cd1af5ee-58a6-5af6-aa1f-68056f40f890
+		summarizeBy: sum
+		sourceColumn: FEFOCompliantDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column PickedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 12029909-576c-5e3c-a2e6-e5c85630a46d
+		summarizeBy: sum
+		sourceColumn: PickedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShippedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 430b667d-c12a-5042-a04a-2192ea477d60
+		summarizeBy: sum
+		sourceColumn: ShippedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiredPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 92511035-6522-518d-906c-cba10610f0d3
+		summarizeBy: sum
+		sourceColumn: ExpiredPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard1_Warehouse_Stockout_Overstock = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard1_Warehouse_Stockout_Overstock.csv") else File.Contents(DataFolder & "Dashboard1_Warehouse_Stockout_Overstock.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Month", type date}, {"WarehouseID", type text}, {"WarehouseName", type text}, {"City", type text}, {"StateCode", type text}, {"Region", type text}, {"StorageSLA", type text}, {"WarehouseCapacityPacks", Int64.Type}, {"MonthEndClosingPacks", Int64.Type}, {"MonthEndAvailablePacks", Int64.Type}, {"MonthEndQuarantinePacks", Int64.Type}, {"MonthEndAllocatedBinPacks", Int64.Type}, {"MonthEndInventoryValueUSD", type number}, {"SnapshotLotDays", Int64.Type}, {"StockoutEvents", Int64.Type}, {"NearExpiryLotDays", Int64.Type}, {"FEFOCompliantDays", Int64.Type}, {"PickedPacks", Int64.Type}, {"ShippedPacks", Int64.Type}, {"ExpiredPacks", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,187 @@
+table Dashboard2_Near_Expiry_Risk_Matrix
+	lineageTag: 4ad88759-72f3-52e9-81e6-f87114308284
+
+	measure 'At-Risk Value (<=90d)' = CALCULATE(SUM(Dashboard2_Near_Expiry_Risk_Matrix[AtRiskValueUSD]), Dashboard2_Near_Expiry_Risk_Matrix[BucketOrder] <= 3)
+		formatString: \$#,0
+		lineageTag: d2e1b4b0-50a1-5381-939d-e09fecd2d1ba
+
+	measure 'At-Risk Value (<=180d)' = CALCULATE(SUM(Dashboard2_Near_Expiry_Risk_Matrix[AtRiskValueUSD]), Dashboard2_Near_Expiry_Risk_Matrix[BucketOrder] <= 4)
+		formatString: \$#,0
+		lineageTag: 32ba9d2e-3f2f-5f39-a102-bf88b3cc7c65
+
+	measure 'Near-Expiry Lots (<=90d)' = CALCULATE(COUNTROWS(Dashboard2_Near_Expiry_Risk_Matrix), Dashboard2_Near_Expiry_Risk_Matrix[BucketOrder] <= 3)
+		formatString: #,0
+		lineageTag: 716dcf72-f86a-57e5-bebd-45751c253f97
+
+	measure 'Total At-Risk Value' = SUM(Dashboard2_Near_Expiry_Risk_Matrix[AtRiskValueUSD])
+		formatString: \$#,0
+		lineageTag: 32d929e9-fefb-5412-a4cb-56e7c78a23cc
+
+	measure 'Total At-Risk Packs' = SUM(Dashboard2_Near_Expiry_Risk_Matrix[ClosingPacks])
+		formatString: #,0
+		lineageTag: bbf6e6ec-6fab-5950-b04b-45b49d9d5600
+
+	column SnapshotDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: ced810d3-4d39-510b-8414-e212d5830494
+		summarizeBy: none
+		sourceColumn: SnapshotDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseLotID
+		dataType: string
+		lineageTag: 6baf02e1-a94c-5120-9aeb-ea6ae2ff410f
+		summarizeBy: none
+		sourceColumn: WarehouseLotID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseID
+		dataType: string
+		lineageTag: 94e3e9bc-345a-56db-a291-2fee27c29a5a
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseName
+		dataType: string
+		lineageTag: 9f0bcb9c-eea1-5b16-8c66-772d60b91687
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		lineageTag: e9efa9c6-e7ab-5237-8590-4d7e51b0cd7f
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedicineName
+		dataType: string
+		lineageTag: e38c491d-1748-5a6a-a90b-622b826f98b5
+		summarizeBy: none
+		sourceColumn: MedicineName
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiseaseCategory
+		dataType: string
+		lineageTag: 99713f08-1622-513a-92ea-e519c182dc0f
+		summarizeBy: none
+		sourceColumn: DiseaseCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column StorageSLA
+		dataType: string
+		lineageTag: 059316af-8230-5136-9d37-860cabedefdc
+		summarizeBy: none
+		sourceColumn: StorageSLA
+
+		annotation SummarizationSetBy = Automatic
+
+	column InventoryStatus
+		dataType: string
+		lineageTag: 2c180939-6d62-545f-8653-cd925b7ffbcb
+		summarizeBy: none
+		sourceColumn: InventoryStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiryBucket
+		dataType: string
+		lineageTag: d4f19702-e498-5f41-af3c-3f6683b223bf
+		summarizeBy: none
+		sourceColumn: ExpiryBucket
+
+		annotation SummarizationSetBy = Automatic
+
+	column BucketOrder
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0b09c653-e31f-5fb1-8b2f-bc4d92e40e32
+		summarizeBy: none
+		sourceColumn: BucketOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysToExpiry
+		dataType: int64
+		formatString: #,0
+		lineageTag: a079bfea-6b5f-5450-a7da-c3f65e0acdd2
+		summarizeBy: none
+		sourceColumn: DaysToExpiry
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClosingPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: c09147be-3a6e-5408-97b7-49560e263993
+		summarizeBy: sum
+		sourceColumn: ClosingPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCostUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3c6ad3fc-b64b-562b-80bb-5dfe56561985
+		summarizeBy: none
+		sourceColumn: UnitCostUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column AtRiskValueUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 10422446-9e16-5eea-895b-b95fe3f129dc
+		summarizeBy: sum
+		sourceColumn: AtRiskValueUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiredPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: de17bcc1-939c-5c1a-a779-c362734148be
+		summarizeBy: sum
+		sourceColumn: ExpiredPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column DamagedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6c8ad5ef-41ce-5ad1-aae5-43fceb93b69a
+		summarizeBy: sum
+		sourceColumn: DamagedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarantinePacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: f64e09ef-2223-5892-a1ef-62f75f2844b8
+		summarizeBy: sum
+		sourceColumn: QuarantinePacks
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard2_Near_Expiry_Risk_Matrix = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard2_Near_Expiry_Risk_Matrix.csv") else File.Contents(DataFolder & "Dashboard2_Near_Expiry_Risk_Matrix.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"SnapshotDate", type date}, {"WarehouseLotID", type text}, {"WarehouseID", type text}, {"WarehouseName", type text}, {"SKU", type text}, {"MedicineName", type text}, {"DiseaseCategory", type text}, {"StorageSLA", type text}, {"InventoryStatus", type text}, {"ExpiryBucket", type text}, {"BucketOrder", Int64.Type}, {"DaysToExpiry", Int64.Type}, {"ClosingPacks", Int64.Type}, {"UnitCostUSD", type number}, {"AtRiskValueUSD", type number}, {"ExpiredPacks", Int64.Type}, {"DamagedPacks", Int64.Type}, {"QuarantinePacks", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

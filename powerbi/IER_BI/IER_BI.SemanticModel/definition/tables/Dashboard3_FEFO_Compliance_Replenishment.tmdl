@@ -1,0 +1,186 @@
+table Dashboard3_FEFO_Compliance_Replenishment
+	lineageTag: 6b17c446-c672-5899-b4fd-c7ae1b176316
+
+	measure 'FEFO Compliance %' = DIVIDE(SUM(Dashboard3_FEFO_Compliance_Replenishment[FEFOCompliantDays]), SUM(Dashboard3_FEFO_Compliance_Replenishment[SnapshotLotDays]))
+		formatString: 0.00%
+		lineageTag: 925eb5af-939b-5c48-8f41-552776ba7ab6
+
+	measure 'Inbound OTIF %' = DIVIDE(SUM(Dashboard3_FEFO_Compliance_Replenishment[OTIFLines]), SUM(Dashboard3_FEFO_Compliance_Replenishment[ShipmentLines]))
+		formatString: 0.0%
+		lineageTag: 38ad4754-40c5-526f-be77-e7941b36f656
+
+	measure 'Total Freight USD' = SUM(Dashboard3_FEFO_Compliance_Replenishment[FreightCostUSD])
+		formatString: \$#,0
+		lineageTag: 21cdfc9c-8b4f-54db-a9fc-2a2434f03159
+
+	column Month
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 705c3eeb-1331-5a73-a685-d9d7b1e5e5a9
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseID
+		dataType: string
+		lineageTag: f70eaac0-8c69-5c62-90b6-66bb89c45103
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseName
+		dataType: string
+		lineageTag: 0b97f5e3-b4ef-5396-8297-5fe756000737
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SnapshotLotDays
+		dataType: int64
+		formatString: #,0
+		lineageTag: 24504f10-ad1e-573b-a750-b6b1dddbdec5
+		summarizeBy: sum
+		sourceColumn: SnapshotLotDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEFOCompliantDays
+		dataType: int64
+		formatString: #,0
+		lineageTag: db056a27-f468-5c87-b1e8-9d666abaf58c
+		summarizeBy: sum
+		sourceColumn: FEFOCompliantDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockoutEvents
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8d100060-b612-5e8c-89cd-f00916d85953
+		summarizeBy: sum
+		sourceColumn: StockoutEvents
+
+		annotation SummarizationSetBy = Automatic
+
+	column WhDamagedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5083c9de-4d72-5e2c-817f-b7a4b99bc372
+		summarizeBy: sum
+		sourceColumn: WhDamagedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column WhExpiredPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: ea210e36-4ef7-5714-8534-1672c106a66f
+		summarizeBy: sum
+		sourceColumn: WhExpiredPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipmentLines
+		dataType: int64
+		formatString: #,0
+		lineageTag: 930a35b0-2186-54d0-b08a-700d4522b169
+		summarizeBy: sum
+		sourceColumn: ShipmentLines
+
+		annotation SummarizationSetBy = Automatic
+
+	column OTIFLines
+		dataType: int64
+		formatString: #,0
+		lineageTag: a0f35bf7-6670-511e-a88a-ccbf4f3b31a2
+		summarizeBy: sum
+		sourceColumn: OTIFLines
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnTimeLines
+		dataType: int64
+		formatString: #,0
+		lineageTag: 70b6a62e-2ffe-50ec-8c59-f1b72502c383
+		summarizeBy: sum
+		sourceColumn: OnTimeLines
+
+		annotation SummarizationSetBy = Automatic
+
+	column InFullLines
+		dataType: int64
+		formatString: #,0
+		lineageTag: e481c0a7-9b96-5db6-bea9-162736f638cb
+		summarizeBy: sum
+		sourceColumn: InFullLines
+
+		annotation SummarizationSetBy = Automatic
+
+	column InboundShippedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7cffa984-39de-5084-814a-c018f24158a8
+		summarizeBy: sum
+		sourceColumn: InboundShippedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column InboundReceivedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 371f9def-082c-5e73-a084-e4a123f4fac1
+		summarizeBy: sum
+		sourceColumn: InboundReceivedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column InboundDamagedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9fce3b54-d50f-5705-aab9-f7715e9e88ff
+		summarizeBy: sum
+		sourceColumn: InboundDamagedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column InboundShortPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2c9cd116-37a7-5632-9f9f-a8cbdb131584
+		summarizeBy: sum
+		sourceColumn: InboundShortPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column FreightCostUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 79bf4bf8-ee36-5ece-9668-ad4411a6b3f2
+		summarizeBy: sum
+		sourceColumn: FreightCostUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalTransitHours
+		dataType: int64
+		formatString: #,0
+		lineageTag: f3283279-e610-5615-8e1c-4d66ee90a03b
+		summarizeBy: sum
+		sourceColumn: TotalTransitHours
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard3_FEFO_Compliance_Replenishment = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard3_FEFO_Compliance_Replenishment.csv") else File.Contents(DataFolder & "Dashboard3_FEFO_Compliance_Replenishment.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Month", type date}, {"WarehouseID", type text}, {"WarehouseName", type text}, {"SnapshotLotDays", Int64.Type}, {"FEFOCompliantDays", Int64.Type}, {"StockoutEvents", Int64.Type}, {"WhDamagedPacks", Int64.Type}, {"WhExpiredPacks", Int64.Type}, {"ShipmentLines", Int64.Type}, {"OTIFLines", Int64.Type}, {"OnTimeLines", Int64.Type}, {"InFullLines", Int64.Type}, {"InboundShippedPacks", Int64.Type}, {"InboundReceivedPacks", Int64.Type}, {"InboundDamagedPacks", Int64.Type}, {"InboundShortPacks", Int64.Type}, {"FreightCostUSD", type number}, {"TotalTransitHours", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
