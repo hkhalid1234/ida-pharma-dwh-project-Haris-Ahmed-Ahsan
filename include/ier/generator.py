@@ -229,7 +229,8 @@ def generate_warehouse(hist: pd.DataFrame, refresh_no: int, seed: int | None = N
         day_df["ClosingQuantityPacks"] = closing
         day_df["QuarantineQuantityPacks"] = np.where(day_df["InventoryStatus"] == "Quarantined", closing, 0)
         day_df["AvailableQuantityPacks"] = np.maximum(0, closing - day_df["QuarantineQuantityPacks"].astype(int))
-        day_df["StockoutFlag"] = np.where(closing <= 25, "Y", "N")
+        # same rule as the source file: a lot is only a stockout when nothing is left (closing = 0)
+        day_df["StockoutFlag"] = np.where(closing == 0, "Y", "N")
         day_df["NearExpiryFlag"] = np.where((dte > 0) & (dte <= 180), "Y", "N")
         day_df["InventoryStatus"] = np.where(
             dte == 0, "Expired",
@@ -239,7 +240,8 @@ def generate_warehouse(hist: pd.DataFrame, refresh_no: int, seed: int | None = N
         )
         day_df["FEFOComplianceFlag"] = np.where(rng.random(len(day_df)) < 0.036, "N", "Y")
         day_df["AllocatedBinCapacityPacks"] = lot_bin_cap
-        daily_frames.append(day_df)
+        # like the source file, a lot that was already empty before today is no longer snapshotted
+        daily_frames.append(day_df[(opening + recv) > 0])
 
     out = pd.concat(daily_frames, ignore_index=True)
     prefix_inv, top_inv, w_inv = _max_suffix(hist["InventorySnapshotID"])
