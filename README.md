@@ -43,7 +43,7 @@ Oversampling -> Ingestion (file-watcher) -> Postgres staging/ODS + validation ->
 | Report | [`Milestone.3.Report.pdf`](Milestone.3.Report.pdf) |
 | Excel (DWH) | [`Milestone.3.IER.DWH.Excel.xlsx`](Milestone.3.IER.DWH.Excel.xlsx) |
 | Excel (BI) | [`Milestone.3.IER.BI.Excel.xlsx`](Milestone.3.IER.BI.Excel.xlsx) |
-| Video | `Milestone.3.IER.DWH.BI.Video` (repo root) |
+| Video | [`Milestone.3.IER.DWH.BI.Video.mp4`](Milestone.3.IER.DWH.BI.Video.mp4) |
 | Code | DAG [`dags/ier_phase2_dag.py`](dags/ier_phase2_dag.py), logic and SQL in [`include/ier/`](include/ier/), ingestion API [`api/ingest_api.py`](api/ingest_api.py) (`?mart=ier`), Power BI project [`powerbi/IER_BI/`](powerbi/IER_BI/), test [`tests/test_ier_pipeline.py`](tests/test_ier_pipeline.py) |
 
 ```
