@@ -1,0 +1,114 @@
+table Dashboard1_Hourly_Exposure_Profile
+	lineageTag: 671b6bea-e5a9-5522-87bd-c3bd11ecfe00
+
+	measure 'Hourly Excursions' = SUM(Dashboard1_Hourly_Exposure_Profile[ExcursionCount])
+		formatString: #,0
+		lineageTag: b04c081a-82e0-51b5-8de0-aa3d36a7cfe1
+
+	measure 'Hourly Readings' = SUM(Dashboard1_Hourly_Exposure_Profile[ReadingsCount])
+		formatString: #,0
+		lineageTag: f72b6034-72b9-57e7-bfda-228b76bfba45
+
+	measure 'Hourly Excursion Rate %' = DIVIDE([Hourly Excursions], [Hourly Readings])
+		formatString: 0.00%
+		lineageTag: d5dad189-e179-5bf0-9f5e-2d7a87ed9abd
+
+	column EventHour
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9eb76d86-003d-530a-b1ce-76767885856b
+		summarizeBy: none
+		sourceColumn: EventHour
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetType
+		dataType: string
+		lineageTag: 5dc74e9f-f952-5a57-ac04-353919324e1a
+		summarizeBy: none
+		sourceColumn: AssetType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThermalBand
+		dataType: string
+		lineageTag: 0e4ea7de-31bc-5c08-8287-2db3ae0b2857
+		summarizeBy: none
+		sourceColumn: ThermalBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReadingsCount
+		dataType: int64
+		formatString: #,0
+		lineageTag: e08ca4ea-63b7-5a9c-bfd9-be5f8ac833ec
+		summarizeBy: none
+		sourceColumn: ReadingsCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TempBreachCount
+		dataType: int64
+		formatString: #,0
+		lineageTag: 000b394b-7f73-5b06-9fcf-1b3246406c64
+		summarizeBy: none
+		sourceColumn: TempBreachCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column HumidityBreachCount
+		dataType: int64
+		formatString: #,0
+		lineageTag: 17fad61e-9526-5835-aa54-448b2ca681ad
+		summarizeBy: none
+		sourceColumn: HumidityBreachCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExcursionCount
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0a5ce093-7091-5b27-a61a-1964b3b23145
+		summarizeBy: none
+		sourceColumn: ExcursionCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8b504ae1-93a8-503d-bafb-70c8f041b1fa
+		summarizeBy: none
+		sourceColumn: AvgTempC
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0f4cc11f-bfbb-509b-a90f-4163dd17bf5f
+		summarizeBy: none
+		sourceColumn: MaxTempC
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxShockG
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4b8198a9-bcfb-5251-b31a-3e36b64d35ac
+		summarizeBy: none
+		sourceColumn: MaxShockG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard1_Hourly_Exposure_Profile = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard1_Hourly_Exposure_Profile.csv") else File.Contents(DataFolder & "Dashboard1_Hourly_Exposure_Profile.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"EventHour", Int64.Type}, {"AssetType", type text}, {"ThermalBand", type text}, {"ReadingsCount", Int64.Type}, {"TempBreachCount", Int64.Type}, {"HumidityBreachCount", Int64.Type}, {"ExcursionCount", Int64.Type}, {"AvgTempC", type number}, {"MaxTempC", type number}, {"MaxShockG", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "228d5928c98b582ea750",
+  "position": {
+    "x": 20,
+    "y": 8,
+    "z": 1000,
+    "width": 1880,
+    "height": 86,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Data Engineering Observability: Batch, Streaming, Query & Storage",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "22pt",
+                      "color": "#1F2A44"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Live pipeline telemetry across INIT, R01, and R02: batch file load durations, micro-batch IoT stream throughput, base vs optimised query latency, and storage growth.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#52606D"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder", "Dashboard1_Zone_Thermal_Heatmap", "Dashboard1_Hourly_Exposure_Profile", "Dashboard2_Carrier_OTIF_Performance", "Dashboard3_Batch_Traceability", "Dashboard3_Device_Health", "Refresh_Log", "DE_Batch_Ingestion", "DE_Streaming_Ingestion", "DE_Query_Performance", "DE_Storage"]
+
+ref table Dashboard1_Zone_Thermal_Heatmap
+ref table Dashboard1_Hourly_Exposure_Profile
+ref table Dashboard2_Carrier_OTIF_Performance
+ref table Dashboard3_Batch_Traceability
+ref table Dashboard3_Device_Health
+ref table Refresh_Log
+ref table DE_Batch_Ingestion
+ref table DE_Streaming_Ingestion
+ref table DE_Query_Performance
+ref table DE_Storage
+
+ref cultureInfo en-US

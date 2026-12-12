@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "88e7af41e0975bb4b8eb",
+  "position": {
+    "x": 556,
+    "y": 104,
+    "z": 4000,
+    "width": 275,
+    "height": 118,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Streaming_Ingestion"
+                    }
+                  },
+                  "Property": "Avg Stream Throughput (eps)"
+                }
+              },
+              "queryRef": "DE_Streaming_Ingestion.Avg Stream Throughput (eps)",
+              "nativeQueryRef": "Stream Throughput (ev/s)",
+              "displayName": "Stream Throughput (ev/s)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [
+        {
+          "properties": {
+            "horizontalAlignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "label": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

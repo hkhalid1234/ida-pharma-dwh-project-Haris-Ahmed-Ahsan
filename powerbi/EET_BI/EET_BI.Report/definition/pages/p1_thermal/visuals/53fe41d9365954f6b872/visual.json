@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "53fe41d9365954f6b872",
+  "position": {
+    "x": 20,
+    "y": 8,
+    "z": 1000,
+    "width": 1880,
+    "height": 86,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Cold Chain Integrity & Thermal Excursion Monitoring",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "22pt",
+                      "color": "#1F2A44"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Warehouse zone & hourly thermal exposure telemetry (2-8 C cold chain vs 15-25 C ambient). Refreshes live from DuckDB via Airflow/Windows pipeline.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#52606D"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

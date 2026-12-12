@@ -1,0 +1,109 @@
+table DE_Batch_Ingestion
+	lineageTag: b37d8cff-a933-526a-9529-7150194f4119
+
+	measure 'Rows Processed' = SUM(DE_Batch_Ingestion[RowsLoaded])
+		formatString: #,0
+		lineageTag: e5cc3828-721a-58fc-a71c-91c27147160c
+
+	measure 'Rows Rejected' = SUM(DE_Batch_Ingestion[RowsRejected])
+		formatString: #,0
+		lineageTag: f42ee31b-2553-5b64-ab38-e30f477ded35
+
+	measure 'Total Load Time (s)' = SUM(DE_Batch_Ingestion[LoadSeconds])
+		formatString: 0.00
+		lineageTag: b000b499-8f57-5f98-b3d5-5798f9989b07
+
+	measure 'Batch Success Rate %' = DIVIDE(CALCULATE(COUNTROWS(DE_Batch_Ingestion), DE_Batch_Ingestion[Status] = "success"), COUNTROWS(DE_Batch_Ingestion))
+		formatString: 0.0%
+		lineageTag: c710eff1-3337-5ae1-918c-2801711d6f4e
+
+	measure 'Files Loaded' = COUNTROWS(DE_Batch_Ingestion)
+		formatString: #,0
+		lineageTag: 646a9839-efd8-519b-a711-7582a0936cad
+
+	column BatchID
+		dataType: string
+		lineageTag: 72056a09-502c-597a-9b27-1f8be054788a
+		summarizeBy: none
+		sourceColumn: BatchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceFile
+		dataType: string
+		lineageTag: 473109b5-fdb4-5e48-b28b-121ece5271d3
+		summarizeBy: none
+		sourceColumn: SourceFile
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceFileName
+		dataType: string
+		lineageTag: 05c88a82-bd74-5794-a003-1d04f339ad6b
+		summarizeBy: none
+		sourceColumn: SourceFileName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StagingTable
+		dataType: string
+		lineageTag: 2a423d34-c2b6-5aed-a445-526a06b748a2
+		summarizeBy: none
+		sourceColumn: StagingTable
+
+		annotation SummarizationSetBy = Automatic
+
+	column RowsLoaded
+		dataType: int64
+		formatString: #,0
+		lineageTag: a54f0121-0b1b-5c97-9911-0f0257f7fba4
+		summarizeBy: none
+		sourceColumn: RowsLoaded
+
+		annotation SummarizationSetBy = Automatic
+
+	column RowsRejected
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5cac6386-60cd-5d12-88d5-761af3ac6512
+		summarizeBy: none
+		sourceColumn: RowsRejected
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadSeconds
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5c069836-9e4e-56e1-8e0a-341dc76f3052
+		summarizeBy: none
+		sourceColumn: LoadSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: f9cd7432-990b-5bf1-bd44-db7508fdc4ac
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadedAt
+		dataType: string
+		lineageTag: 9302e01c-0e01-5578-9da0-eb169803fd32
+		summarizeBy: none
+		sourceColumn: LoadedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DE_Batch_Ingestion = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "DE_Batch_Ingestion.csv") else File.Contents(DataFolder & "DE_Batch_Ingestion.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"BatchID", type text}, {"SourceFile", type text}, {"SourceFileName", type text}, {"StagingTable", type text}, {"RowsLoaded", Int64.Type}, {"RowsRejected", Int64.Type}, {"LoadSeconds", type number}, {"Status", type text}, {"LoadedAt", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

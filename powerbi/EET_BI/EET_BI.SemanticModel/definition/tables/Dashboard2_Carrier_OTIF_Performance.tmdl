@@ -1,0 +1,225 @@
+table Dashboard2_Carrier_OTIF_Performance
+	lineageTag: ed0718e6-0178-5001-a484-84da3de4d13d
+
+	measure 'Total Shipments' = SUM(Dashboard2_Carrier_OTIF_Performance[ShipmentLines])
+		formatString: #,0
+		lineageTag: cb031183-0cf7-503e-9853-0d4bab6a7dfa
+
+	measure 'Carrier OTIF %' = DIVIDE(SUM(Dashboard2_Carrier_OTIF_Performance[OTIFLines]), [Total Shipments])
+		formatString: 0.0%
+		lineageTag: 52bbb0d9-74aa-5d8d-aa4b-48d692545faf
+
+	measure 'On-Time %' = DIVIDE(SUM(Dashboard2_Carrier_OTIF_Performance[OnTimeLines]), [Total Shipments])
+		formatString: 0.0%
+		lineageTag: bc3447d1-1e9b-56df-8383-38f12731b240
+
+	measure 'In-Full %' = DIVIDE(SUM(Dashboard2_Carrier_OTIF_Performance[InFullLines]), [Total Shipments])
+		formatString: 0.0%
+		lineageTag: ce5078c0-2bcc-5a1c-a561-0827daf6d4eb
+
+	measure 'Total Freight USD' = SUM(Dashboard2_Carrier_OTIF_Performance[FreightCostUSD])
+		formatString: \$#,0
+		lineageTag: 06eae746-e611-562b-898e-7b1ee9e6b216
+
+	measure 'Freight per Pack USD' = DIVIDE([Total Freight USD], SUM(Dashboard2_Carrier_OTIF_Performance[ShippedPacks]))
+		formatString: \$0.000
+		lineageTag: ad91ef00-fe2c-5613-a13e-747bd4a14fd4
+
+	measure 'In-Transit Excursions' = SUM(Dashboard2_Carrier_OTIF_Performance[TransitIoTExcursions])
+		formatString: #,0
+		lineageTag: e042ba37-4d4b-58ef-bf40-b19e93bc19ad
+
+	column Month
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: a19e8846-2c6f-5c93-bdcc-c86a07ff26a1
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column CarrierID
+		dataType: string
+		lineageTag: 866b00c3-62de-51ab-b02c-315d0f79f8d7
+		summarizeBy: none
+		sourceColumn: CarrierID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CarrierName
+		dataType: string
+		lineageTag: ef11b128-e781-517c-887c-ea2c9ab2b959
+		summarizeBy: none
+		sourceColumn: CarrierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransportMode
+		dataType: string
+		lineageTag: 609d754c-98f9-5039-b234-13d2502d10fa
+		summarizeBy: none
+		sourceColumn: TransportMode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ColdChainCapableFlag
+		dataType: string
+		lineageTag: 67279e88-9828-5f6d-861d-a24da2d746a6
+		summarizeBy: none
+		sourceColumn: ColdChainCapableFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseID
+		dataType: string
+		lineageTag: 2fb94433-1334-549f-add6-71b59802c85b
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseName
+		dataType: string
+		lineageTag: 308c7152-0510-5d12-afa1-53e707ad31eb
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipmentLines
+		dataType: int64
+		formatString: #,0
+		lineageTag: daf60742-8bb5-532d-b2ea-e34d49854da3
+		summarizeBy: none
+		sourceColumn: ShipmentLines
+
+		annotation SummarizationSetBy = Automatic
+
+	column OTIFLines
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8c502869-b8ba-5a48-92f2-dd2a1906b054
+		summarizeBy: none
+		sourceColumn: OTIFLines
+
+		annotation SummarizationSetBy = Automatic
+
+	column OnTimeLines
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4ecb2ea8-7ac8-5c75-bdba-2b403fc6f4b9
+		summarizeBy: none
+		sourceColumn: OnTimeLines
+
+		annotation SummarizationSetBy = Automatic
+
+	column InFullLines
+		dataType: int64
+		formatString: #,0
+		lineageTag: f8548090-51ec-5d05-96d3-d5968d2c5ddb
+		summarizeBy: none
+		sourceColumn: InFullLines
+
+		annotation SummarizationSetBy = Automatic
+
+	column ColdChainLines
+		dataType: int64
+		formatString: #,0
+		lineageTag: 689590a5-397c-57a2-8f61-ab8482f51698
+		summarizeBy: none
+		sourceColumn: ColdChainLines
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShippedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: d5e025c2-a8a0-5c2b-b158-a440259f8ad6
+		summarizeBy: none
+		sourceColumn: ShippedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReceivedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: fd5a8d35-6ede-5c4a-8ab0-438f8a189f94
+		summarizeBy: none
+		sourceColumn: ReceivedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column DamagedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 18de55e6-7535-50d3-94bd-34688e017419
+		summarizeBy: none
+		sourceColumn: DamagedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShortPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: fe463058-e3cb-573c-9d70-ca59d70281bf
+		summarizeBy: none
+		sourceColumn: ShortPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column FreightCostUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 98426ee2-c286-5aec-8c29-86ecc1b46da4
+		summarizeBy: none
+		sourceColumn: FreightCostUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalTransitHours
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7d0f7de4-09a7-5256-bb76-90f607153650
+		summarizeBy: none
+		sourceColumn: TotalTransitHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransitIoTReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 946cd869-e8e0-543c-bb54-8151d498c177
+		summarizeBy: none
+		sourceColumn: TransitIoTReadings
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransitIoTExcursions
+		dataType: int64
+		formatString: #,0
+		lineageTag: a64c660e-bb89-5dab-8029-4f1ff8e5284a
+		summarizeBy: none
+		sourceColumn: TransitIoTExcursions
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxTransitShockG
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 94b79ab5-6e70-5d5a-a8fd-062db306c4b9
+		summarizeBy: none
+		sourceColumn: MaxTransitShockG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard2_Carrier_OTIF_Performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard2_Carrier_OTIF_Performance.csv") else File.Contents(DataFolder & "Dashboard2_Carrier_OTIF_Performance.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Month", type date}, {"CarrierID", type text}, {"CarrierName", type text}, {"TransportMode", type text}, {"ColdChainCapableFlag", type text}, {"WarehouseID", type text}, {"WarehouseName", type text}, {"ShipmentLines", Int64.Type}, {"OTIFLines", Int64.Type}, {"OnTimeLines", Int64.Type}, {"InFullLines", Int64.Type}, {"ColdChainLines", Int64.Type}, {"ShippedPacks", Int64.Type}, {"ReceivedPacks", Int64.Type}, {"DamagedPacks", Int64.Type}, {"ShortPacks", Int64.Type}, {"FreightCostUSD", type number}, {"TotalTransitHours", Int64.Type}, {"TransitIoTReadings", Int64.Type}, {"TransitIoTExcursions", Int64.Type}, {"MaxTransitShockG", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

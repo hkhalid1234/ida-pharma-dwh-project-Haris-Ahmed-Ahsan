@@ -1,0 +1,271 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "7d708db5a23a582f9b42",
+  "position": {
+    "x": 20,
+    "y": 236,
+    "z": 7000,
+    "width": 1564,
+    "height": 460,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Batch_Traceability"
+                    }
+                  },
+                  "Property": "ProductionBatchID"
+                }
+              },
+              "queryRef": "Dashboard3_Batch_Traceability.ProductionBatchID",
+              "nativeQueryRef": "Batch ID",
+              "displayName": "Batch ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Batch_Traceability"
+                    }
+                  },
+                  "Property": "ShipmentID"
+                }
+              },
+              "queryRef": "Dashboard3_Batch_Traceability.ShipmentID",
+              "nativeQueryRef": "Shipment ID",
+              "displayName": "Shipment ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Batch_Traceability"
+                    }
+                  },
+                  "Property": "DeliveryDate"
+                }
+              },
+              "queryRef": "Dashboard3_Batch_Traceability.DeliveryDate",
+              "nativeQueryRef": "Delivery Date",
+              "displayName": "Delivery Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Batch_Traceability"
+                    }
+                  },
+                  "Property": "MedicineName"
+                }
+              },
+              "queryRef": "Dashboard3_Batch_Traceability.MedicineName",
+              "nativeQueryRef": "Medicine",
+              "displayName": "Medicine"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Batch_Traceability"
+                    }
+                  },
+                  "Property": "ColdStorageFlag"
+                }
+              },
+              "queryRef": "Dashboard3_Batch_Traceability.ColdStorageFlag",
+              "nativeQueryRef": "Storage",
+              "displayName": "Storage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Batch_Traceability"
+                    }
+                  },
+                  "Property": "CarrierName"
+                }
+              },
+              "queryRef": "Dashboard3_Batch_Traceability.CarrierName",
+              "nativeQueryRef": "Carrier",
+              "displayName": "Carrier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Batch_Traceability"
+                    }
+                  },
+                  "Property": "WarehouseLotID"
+                }
+              },
+              "queryRef": "Dashboard3_Batch_Traceability.WarehouseLotID",
+              "nativeQueryRef": "Warehouse Lot",
+              "displayName": "Warehouse Lot"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Batch_Traceability"
+                    }
+                  },
+                  "Property": "TransitExcursions"
+                }
+              },
+              "queryRef": "Dashboard3_Batch_Traceability.TransitExcursions",
+              "nativeQueryRef": "Excursions",
+              "displayName": "Excursions"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Batch_Traceability"
+                    }
+                  },
+                  "Property": "MaxTransitShockG"
+                }
+              },
+              "queryRef": "Dashboard3_Batch_Traceability.MaxTransitShockG",
+              "nativeQueryRef": "Max Shock G",
+              "displayName": "Max Shock G"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Batch_Traceability"
+                    }
+                  },
+                  "Property": "LatestClosingPacks"
+                }
+              },
+              "queryRef": "Dashboard3_Batch_Traceability.LatestClosingPacks",
+              "nativeQueryRef": "Closing Packs",
+              "displayName": "Closing Packs"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Batch_Traceability"
+                    }
+                  },
+                  "Property": "ComplianceStatus"
+                }
+              },
+              "queryRef": "Dashboard3_Batch_Traceability.ComplianceStatus",
+              "nativeQueryRef": "Compliance",
+              "displayName": "Compliance"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Batch -> Shipment -> Warehouse Lot Traceability Ledger'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,74 @@
+table DE_Storage
+	lineageTag: 3cc6b025-995a-5889-9447-e680848b3654
+
+	measure 'Latest Storage (MB)' = SUM(DE_Storage[LatestSizeMB])
+		formatString: 0.00
+		lineageTag: f45c01ff-c4f1-5b89-8391-be88fd3c2bbd
+
+	measure 'Latest Total Rows' = SUM(DE_Storage[RowsR02])
+		formatString: #,0
+		lineageTag: 7776e4c3-2abb-5628-85a1-0e555a758b1e
+
+	column Layer
+		dataType: string
+		lineageTag: cef02519-d2a3-5c21-a863-49967073e18e
+		summarizeBy: none
+		sourceColumn: Layer
+
+		annotation SummarizationSetBy = Automatic
+
+	column ObjectName
+		dataType: string
+		lineageTag: a04e480d-5917-5b79-9c34-fdbdae061dc8
+		summarizeBy: none
+		sourceColumn: ObjectName
+
+		annotation SummarizationSetBy = Automatic
+
+	column RowsINIT
+		dataType: int64
+		formatString: #,0
+		lineageTag: f52e98b4-accd-58fd-86d6-1c8a4eabb8b3
+		summarizeBy: none
+		sourceColumn: RowsINIT
+
+		annotation SummarizationSetBy = Automatic
+
+	column RowsR01
+		dataType: int64
+		formatString: #,0
+		lineageTag: 95890e6c-f019-596d-98cb-20d475024b13
+		summarizeBy: none
+		sourceColumn: RowsR01
+
+		annotation SummarizationSetBy = Automatic
+
+	column RowsR02
+		dataType: int64
+		formatString: #,0
+		lineageTag: 133e7cf8-ee31-5f4a-b67b-e86dbfa75e8a
+		summarizeBy: none
+		sourceColumn: RowsR02
+
+		annotation SummarizationSetBy = Automatic
+
+	column LatestSizeMB
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3be31935-5383-55a7-8635-012bf3773e54
+		summarizeBy: none
+		sourceColumn: LatestSizeMB
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DE_Storage = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "DE_Storage.csv") else File.Contents(DataFolder & "DE_Storage.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Layer", type text}, {"ObjectName", type text}, {"RowsINIT", Int64.Type}, {"RowsR01", Int64.Type}, {"RowsR02", Int64.Type}, {"LatestSizeMB", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

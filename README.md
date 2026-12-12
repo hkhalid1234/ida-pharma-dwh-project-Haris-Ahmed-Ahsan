@@ -71,6 +71,45 @@ Open `powerbi/IER_BI/IER_BI.pbip` in Power BI Desktop and press Refresh after ea
 `http://localhost:8766/`). Expected after refresh 2: 120,914 warehouse snapshot rows, data up to 28 Feb 2026.
 Test without Airflow: `.venv/bin/python tests/test_ier_pipeline.py`.
 
+## Milestone 4 Deliverables (Phase 3: End-to-End Traceability & Cold Chain Performance)
+
+| Deliverable | File / Location |
+| :--- | :--- |
+| Report | [`Milestone.4.Report.pdf`](Milestone.4.Report.pdf) |
+| Excel (DWH) | [`Milestone.4.EET.DWH.Excel.xlsx`](Milestone.4.EET.DWH.Excel.xlsx) |
+| Excel (BI) | [`Milestone.4.EET.BI.Excel.xlsx`](Milestone.4.EET.BI.Excel.xlsx) |
+| Code | DAG [`dags/eet_phase3_dag.py`](dags/eet_phase3_dag.py), logic and SQL in [`include/eet/`](include/eet/), ingestion API [`api/ingest_api.py`](api/ingest_api.py) (`?mart=eet`), Power BI project [`powerbi/EET_BI/`](powerbi/EET_BI/), test [`tests/test_eet_pipeline.py`](tests/test_eet_pipeline.py) |
+
+```
+Oversampling (01, 03, 04 + 07 IoT stream) -> Ingestion: batch files + IoT stream in micro batches (file-watcher sensor / API)
+  -> Postgres staging + validation (dynamic range check, malformed readings dropped and counted)
+  -> Transform (SCD 1/2, 3 junk dims, role-playing DimDate, DimDevice, DimVehicle) -> DuckDB fact constellation
+     (FactIoTTelemetry, FactColdChainDelivery, FactLotTraceability)
+  -> Query layer (indexes, hourly thermal exposure + 3 more summary tables, Parquet by year/month, timed queries)
+  -> storage metrics -> bi_export (dashboard tables + batch, stream, query and storage monitoring) -> Power BI (4 pages)
+```
+
+The IoT source file is stored gzipped (`data/raw/07_iot_streaming_data.csv.gz`); `setup_local.sh` unpacks it.
+Run it (after the one-time setup and `start_airflow.sh` below):
+```bash
+bash scripts/serve_eet_bi.sh
+```
+```bash
+bash scripts/reset_eet_pipeline.sh && bash scripts/run_eet_refresh.sh 0
+```
+```bash
+bash scripts/run_eet_refresh.sh 1
+```
+```bash
+bash scripts/run_eet_refresh.sh 2
+```
+Open `powerbi/EET_BI/EET_BI.pbip` in Power BI Desktop and press Refresh after each run (it reads
+`http://localhost:8767/`). Expected after refresh 2: 307,199 IoT readings, 1,065 delivery lines, 120,776 lot snapshots,
+3 medicines with an SCD Type 2 version, 957 loggers, 0 orphan keys, data up to 28 Feb 2026.
+On Windows without Airflow the same stages can be run with `python scripts\run_eet_windows.py --all`
+(or the `scripts\*.ps1` wrappers); it falls back to SQLite when Postgres is not installed.
+Test without Airflow: `.venv/bin/python tests/test_eet_pipeline.py`.
+
 ## Repository layout
 | Path | Purpose |
 |---|---|

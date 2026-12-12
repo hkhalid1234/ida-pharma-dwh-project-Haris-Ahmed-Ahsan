@@ -16,8 +16,14 @@ from sdi import config, ingestion  # noqa: E402
 from sdi.db import Db  # noqa: E402
 from ier import config as ier_config, ingestion as ier_ingestion  # noqa: E402
 from ier.db import Db as IerDb  # noqa: E402
+from eet import config as eet_config, ingestion as eet_ingestion  # noqa: E402
+from eet.db import Db as EetDb  # noqa: E402
 
-MARTS = {"sdi": (config, ingestion, Db), "ier": (ier_config, ier_ingestion, IerDb)}
+MARTS = {
+    "sdi": (config, ingestion, Db),
+    "ier": (ier_config, ier_ingestion, IerDb),
+    "eet": (eet_config, eet_ingestion, EetDb),
+}
 
 
 def _mart(name: str):

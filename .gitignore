@@ -3,6 +3,7 @@ __pycache__/
 .env
 # the sales CSV (218 MB) is over GitHub's 100 MB file limit, so only the .csv.gz is committed
 data/raw/05_pharmacy_sales_data.csv
+data/raw/07_iot_streaming_data.csv
 data/incoming/*.csv
 data/archive/*.csv
 data/ier_incoming/*.csv
@@ -10,6 +11,9 @@ data/ier_archive/*.csv
 data/warehouse/*.duckdb
 data/parquet/*
 data/ier_parquet/*
+data/eet_incoming/*.csv
+data/eet_archive/*.csv
+data/eet_parquet/*
 !data/**/.gitkeep
 
 .venv/
@@ -20,3 +24,4 @@ data/warehouse/*.duckdb.wal
 data/*.db
 docs/DEMO_VIDEO_SCRIPT.md
 data/ier_bi/history/
+data/eet_bi/history/

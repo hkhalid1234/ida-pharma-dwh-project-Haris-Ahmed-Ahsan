@@ -1,0 +1,21 @@
+-- OLAP indexing strategy for EET data mart. Rebuilt after every incremental load.
+CREATE INDEX IF NOT EXISTS ix_fiot_date       ON FactIoTTelemetry (EventDateKey, EventHour);
+CREATE INDEX IF NOT EXISTS ix_fiot_device     ON FactIoTTelemetry (DeviceKey);
+CREATE INDEX IF NOT EXISTS ix_fiot_wh         ON FactIoTTelemetry (WarehouseKey);
+CREATE INDEX IF NOT EXISTS ix_fiot_vehicle    ON FactIoTTelemetry (VehicleKey);
+CREATE INDEX IF NOT EXISTS ix_fiot_shpid      ON FactIoTTelemetry (ShipmentID);
+CREATE INDEX IF NOT EXISTS ix_fiot_junk       ON FactIoTTelemetry (TelemetryJunkKey);
+CREATE INDEX IF NOT EXISTS ix_fiot_rid        ON FactIoTTelemetry (SensorReadingID);
+CREATE INDEX IF NOT EXISTS ix_fcd_delivdate   ON FactColdChainDelivery (ActualDeliveryDateKey);
+CREATE INDEX IF NOT EXISTS ix_fcd_wh          ON FactColdChainDelivery (WarehouseKey);
+CREATE INDEX IF NOT EXISTS ix_fcd_vehicle     ON FactColdChainDelivery (VehicleKey);
+CREATE INDEX IF NOT EXISTS ix_fcd_med         ON FactColdChainDelivery (MedicineKey);
+CREATE INDEX IF NOT EXISTS ix_fcd_shpid       ON FactColdChainDelivery (ShipmentID);
+CREATE INDEX IF NOT EXISTS ix_flt_snapdate    ON FactLotTraceability (SnapshotDateKey, WarehouseKey, MedicineKey);
+CREATE INDEX IF NOT EXISTS ix_flt_inbshp      ON FactLotTraceability (InboundShipmentID, InboundShipmentLineNumber);
+CREATE INDEX IF NOT EXISTS ix_flt_snapid      ON FactLotTraceability (InventorySnapshotID);
+CREATE INDEX IF NOT EXISTS ix_dd_year         ON DimDate (Year, Quarter, MonthNumber);
+CREATE INDEX IF NOT EXISTS ix_agg_hte_ym      ON AggHourlyThermalExposure (YearMonth, AssetType, WarehouseKey);
+CREATE INDEX IF NOT EXISTS ix_agg_mte_ym      ON AggMonthlyThermalExposure (YearMonth, AssetType, WarehouseKey);
+CREATE INDEX IF NOT EXISTS ix_agg_otif_ym     ON AggCarrierOTIFMonthly (YearMonth, VehicleKey, WarehouseKey);
+CREATE INDEX IF NOT EXISTS ix_agg_lin_med     ON AggTraceabilityLineage (MedicineKey, WarehouseKey);

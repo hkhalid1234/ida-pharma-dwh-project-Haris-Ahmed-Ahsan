@@ -1,0 +1,190 @@
+table Dashboard1_Zone_Thermal_Heatmap
+	lineageTag: cc6b51ed-45cc-5d3b-95a9-ef7256a7cc70
+
+	measure 'Total Zone Readings' = SUM(Dashboard1_Zone_Thermal_Heatmap[ReadingsCount])
+		formatString: #,0
+		lineageTag: 2e87a994-f9ea-5e66-bac1-f78c2a372e77
+
+	measure 'Zone Excursions' = SUM(Dashboard1_Zone_Thermal_Heatmap[ExcursionCount])
+		formatString: #,0
+		lineageTag: bf683424-a91f-5f11-8ae7-eb6e51366a9d
+
+	measure 'Temp Breaches' = SUM(Dashboard1_Zone_Thermal_Heatmap[TempBreachCount])
+		formatString: #,0
+		lineageTag: e3e3a41a-5c7e-52d0-91aa-974de9411cd6
+
+	measure 'Humidity Breaches' = SUM(Dashboard1_Zone_Thermal_Heatmap[HumidityBreachCount])
+		formatString: #,0
+		lineageTag: 2960115b-23ec-55c8-ab6f-11a92bbe56b5
+
+	measure 'Zone Compliance %' = DIVIDE([Total Zone Readings] - [Zone Excursions], [Total Zone Readings])
+		formatString: 0.00%
+		lineageTag: 3ee98379-7968-5820-897d-8c8dd04af65a
+
+	measure 'Weighted Avg Temp C' = DIVIDE(SUMX(Dashboard1_Zone_Thermal_Heatmap, Dashboard1_Zone_Thermal_Heatmap[AvgTempC] * Dashboard1_Zone_Thermal_Heatmap[ReadingsCount]), [Total Zone Readings])
+		formatString: 0.00
+		lineageTag: 0b9b1593-559e-5d18-8bcc-3a28977656e5
+
+	measure 'Peak Shock G' = MAX(Dashboard1_Zone_Thermal_Heatmap[MaxShockG])
+		formatString: 0.000
+		lineageTag: 67b9aa4f-1daf-59d6-b85a-48450d5c0833
+
+	column Month
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 4381d549-7141-5ded-9514-f6c17b675fbb
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseID
+		dataType: string
+		lineageTag: 58b42ae4-f76e-52b2-a21c-6c04be750a73
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseName
+		dataType: string
+		lineageTag: a6d2c906-bdfc-5938-ad7b-2e73a44265c4
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 7bcdab75-ee85-59d4-a724-7ac7a2b3ac3f
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column StorageZoneID
+		dataType: string
+		lineageTag: 4c6fa381-5899-533a-920e-2849b687c36b
+		summarizeBy: none
+		sourceColumn: StorageZoneID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThermalBand
+		dataType: string
+		lineageTag: 26dc0061-ead2-5ef7-9177-d9ee0af5ee17
+		summarizeBy: none
+		sourceColumn: ThermalBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReadingsCount
+		dataType: int64
+		formatString: #,0
+		lineageTag: c8d75341-cb58-5b63-9031-0c8406d8d7af
+		summarizeBy: none
+		sourceColumn: ReadingsCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TempBreachCount
+		dataType: int64
+		formatString: #,0
+		lineageTag: d1445f60-0f51-52ae-a2ed-30417bf8be87
+		summarizeBy: none
+		sourceColumn: TempBreachCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column HumidityBreachCount
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6a1efb14-025e-5e6a-9325-e49f44b3b4d3
+		summarizeBy: none
+		sourceColumn: HumidityBreachCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExcursionCount
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0d6e8d8b-7b8a-5b3d-ac43-9a44ee8e976a
+		summarizeBy: none
+		sourceColumn: ExcursionCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column DoorOpenCount
+		dataType: int64
+		formatString: #,0
+		lineageTag: 600da2d5-bb1a-5412-9e3a-99118f30831c
+		summarizeBy: none
+		sourceColumn: DoorOpenCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 08c17504-366e-5087-925c-5eacdc92e8eb
+		summarizeBy: none
+		sourceColumn: AvgTempC
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cdee6549-bdf4-5b89-afdf-5229c1e7996c
+		summarizeBy: none
+		sourceColumn: MinTempC
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxTempC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3770ff73-8eb6-5f2c-9eb5-08168dcaf838
+		summarizeBy: none
+		sourceColumn: MaxTempC
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgHumidityPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 86903fe0-b661-57e4-924e-a927c152e716
+		summarizeBy: none
+		sourceColumn: AvgHumidityPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxShockG
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4b2129f7-ef26-54fb-920e-9843f6ff2953
+		summarizeBy: none
+		sourceColumn: MaxShockG
+
+		annotation SummarizationSetBy = Automatic
+
+	column CumulativeTempDeviationC
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 13287bca-6590-5400-a33d-c25f458ecd82
+		summarizeBy: none
+		sourceColumn: CumulativeTempDeviationC
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard1_Zone_Thermal_Heatmap = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard1_Zone_Thermal_Heatmap.csv") else File.Contents(DataFolder & "Dashboard1_Zone_Thermal_Heatmap.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Month", type date}, {"WarehouseID", type text}, {"WarehouseName", type text}, {"Region", type text}, {"StorageZoneID", type text}, {"ThermalBand", type text}, {"ReadingsCount", Int64.Type}, {"TempBreachCount", Int64.Type}, {"HumidityBreachCount", Int64.Type}, {"ExcursionCount", Int64.Type}, {"DoorOpenCount", Int64.Type}, {"AvgTempC", type number}, {"MinTempC", type number}, {"MaxTempC", type number}, {"AvgHumidityPct", type number}, {"MaxShockG", type number}, {"CumulativeTempDeviationC", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

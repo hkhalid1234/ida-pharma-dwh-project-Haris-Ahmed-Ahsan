@@ -1,0 +1,121 @@
+table Refresh_Log
+	lineageTag: 2d87b34e-7979-5b3d-acd5-ba2d4541d81b
+
+	measure 'Latest Batch' = VAR lastLoad = MAX(Refresh_Log[LoadedAt]) RETURN CALCULATE(MAX(Refresh_Log[BatchID]), Refresh_Log[LoadedAt] = lastLoad)
+		lineageTag: 32ec3f94-b36e-543d-a10f-189d29411e62
+
+	measure 'Data Up To' = FORMAT(MAX(Refresh_Log[LatestTelemetryDate]), "dd mmm yyyy")
+		lineageTag: ebdeb985-b56d-557d-b1ab-3f5e329aa583
+
+	measure 'Cumulative IoT Rows' = MAX(Refresh_Log[TotalIoTRows])
+		formatString: #,0
+		lineageTag: 22b11186-565b-52b4-9d4a-e67c9c6b2c7c
+
+	column BatchID
+		dataType: string
+		lineageTag: 2f1419a7-e03a-571e-b21b-ad1aadee8a27
+		summarizeBy: none
+		sourceColumn: BatchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadedAt
+		dataType: string
+		lineageTag: 41a9e74e-04d3-5751-96b0-e6771ea367e8
+		summarizeBy: none
+		sourceColumn: LoadedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryRowsLoaded
+		dataType: int64
+		formatString: #,0
+		lineageTag: 834e115c-ad34-5566-9b7c-52b7913781b6
+		summarizeBy: none
+		sourceColumn: DeliveryRowsLoaded
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseRowsLoaded
+		dataType: int64
+		formatString: #,0
+		lineageTag: c34eaf03-3253-5cb7-b726-3a1a48f2bd6e
+		summarizeBy: none
+		sourceColumn: WarehouseRowsLoaded
+
+		annotation SummarizationSetBy = Automatic
+
+	column IoTRowsLoaded
+		dataType: int64
+		formatString: #,0
+		lineageTag: 34020134-4d82-52b1-a86b-c843727e52fc
+		summarizeBy: none
+		sourceColumn: IoTRowsLoaded
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedicineVersionsAdded
+		dataType: int64
+		formatString: #,0
+		lineageTag: 087f5123-b090-5052-a9d4-4ea4a8544136
+		summarizeBy: none
+		sourceColumn: MedicineVersionsAdded
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeviceVersionsAdded
+		dataType: int64
+		formatString: #,0
+		lineageTag: baf39b1a-145a-5925-b132-0d8b3b76d7e6
+		summarizeBy: none
+		sourceColumn: DeviceVersionsAdded
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalDeliveryRows
+		dataType: int64
+		formatString: #,0
+		lineageTag: 27ab2e45-1d21-5bdd-ac90-7ddf23893cda
+		summarizeBy: none
+		sourceColumn: TotalDeliveryRows
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalWarehouseRows
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2e662be4-03d8-57ad-b44b-666843a9a14b
+		summarizeBy: none
+		sourceColumn: TotalWarehouseRows
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalIoTRows
+		dataType: int64
+		formatString: #,0
+		lineageTag: 456f536b-d297-526b-9e3b-1d31a4c71d28
+		summarizeBy: none
+		sourceColumn: TotalIoTRows
+
+		annotation SummarizationSetBy = Automatic
+
+	column LatestTelemetryDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: a539507a-40ec-5e13-a5db-372b48eb3eed
+		summarizeBy: none
+		sourceColumn: LatestTelemetryDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Refresh_Log = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Refresh_Log.csv") else File.Contents(DataFolder & "Refresh_Log.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"BatchID", type text}, {"LoadedAt", type text}, {"DeliveryRowsLoaded", Int64.Type}, {"WarehouseRowsLoaded", Int64.Type}, {"IoTRowsLoaded", Int64.Type}, {"MedicineVersionsAdded", Int64.Type}, {"DeviceVersionsAdded", Int64.Type}, {"TotalDeliveryRows", Int64.Type}, {"TotalWarehouseRows", Int64.Type}, {"TotalIoTRows", Int64.Type}, {"LatestTelemetryDate", type date}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

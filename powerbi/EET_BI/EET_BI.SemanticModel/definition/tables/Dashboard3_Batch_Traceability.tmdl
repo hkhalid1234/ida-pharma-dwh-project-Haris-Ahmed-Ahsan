@@ -1,0 +1,211 @@
+table Dashboard3_Batch_Traceability
+	lineageTag: 1f610dff-f48e-5db5-b12b-5f97d20b7c50
+
+	measure 'Traced Shipments' = COUNTROWS(Dashboard3_Batch_Traceability)
+		formatString: #,0
+		lineageTag: 0203cd0b-5d5b-5226-8bb9-195c98e07455
+
+	measure 'Traced Batches' = DISTINCTCOUNT(Dashboard3_Batch_Traceability[ProductionBatchID])
+		formatString: #,0
+		lineageTag: 54b9094b-8397-59b4-ac08-70cb3576aa3a
+
+	measure 'Compliant Shipments' = CALCULATE(COUNTROWS(Dashboard3_Batch_Traceability), Dashboard3_Batch_Traceability[ComplianceStatus] = "Compliant")
+		formatString: #,0
+		lineageTag: edf8463d-03ea-5629-97a4-ecaeb721cdfa
+
+	measure 'E2E Compliance %' = DIVIDE([Compliant Shipments], [Traced Shipments])
+		formatString: 0.0%
+		lineageTag: 89592019-30a5-547a-a673-a4d121cdd4b7
+
+	measure 'Exception Shipments' = [Traced Shipments] - [Compliant Shipments]
+		formatString: #,0
+		lineageTag: a3611f37-549b-56cc-9afc-0bfe9bcbe622
+
+	column ProductionBatchID
+		dataType: string
+		lineageTag: 6a93593a-af2b-5fba-92c5-e83c32c48a6a
+		summarizeBy: none
+		sourceColumn: ProductionBatchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipmentID
+		dataType: string
+		lineageTag: 99843a46-27ba-582b-8a4e-ba7dd18d503d
+		summarizeBy: none
+		sourceColumn: ShipmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 7a84361e-003f-5ea1-b2b7-6d80d6b30e7b
+		summarizeBy: none
+		sourceColumn: DeliveryDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		lineageTag: 55f29c02-4556-5345-9611-f2a3c13d9d1a
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedicineName
+		dataType: string
+		lineageTag: c1e5f12c-562c-5422-a614-141cdab21ae3
+		summarizeBy: none
+		sourceColumn: MedicineName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ColdStorageFlag
+		dataType: string
+		lineageTag: ea507041-84e5-5389-8ec0-51094c990c70
+		summarizeBy: none
+		sourceColumn: ColdStorageFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column CarrierName
+		dataType: string
+		lineageTag: 2d46f656-96c7-577c-8279-536e3ac6f221
+		summarizeBy: none
+		sourceColumn: CarrierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransportMode
+		dataType: string
+		lineageTag: 1aee4436-ff9c-5514-bd3d-751b38205693
+		summarizeBy: none
+		sourceColumn: TransportMode
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseID
+		dataType: string
+		lineageTag: 240d7c59-9c09-5794-9b1f-931f9773b996
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseName
+		dataType: string
+		lineageTag: d296168f-4016-59ca-8b84-d1713dfad3e2
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseLotID
+		dataType: string
+		lineageTag: 3d2058b3-ae45-56ac-861b-1c180f8bfeb4
+		summarizeBy: none
+		sourceColumn: WarehouseLotID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OTIFFlag
+		dataType: string
+		lineageTag: af153108-5bb9-5521-8fca-d279b7502f5b
+		summarizeBy: none
+		sourceColumn: OTIFFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShippedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5dba4041-bf47-5634-aad6-da58426a8992
+		summarizeBy: none
+		sourceColumn: ShippedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column DamagedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 800642b0-6674-5997-8827-839d9d1e2ceb
+		summarizeBy: none
+		sourceColumn: DamagedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column FreightCostUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5e577209-4644-56c8-9e9f-da73af7e6d8f
+		summarizeBy: none
+		sourceColumn: FreightCostUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransitReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 518f174b-66b3-5107-adc5-62b6838e67c3
+		summarizeBy: none
+		sourceColumn: TransitReadings
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransitExcursions
+		dataType: int64
+		formatString: #,0
+		lineageTag: c8686ea5-0ce7-5f43-9f52-9ca1fbf8f874
+		summarizeBy: none
+		sourceColumn: TransitExcursions
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxTransitShockG
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a0ba6a4f-8ef3-550e-a708-5e2cda74b4b6
+		summarizeBy: none
+		sourceColumn: MaxTransitShockG
+
+		annotation SummarizationSetBy = Automatic
+
+	column LatestClosingPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5a30e413-e211-57b8-9a15-7e93afa8461d
+		summarizeBy: none
+		sourceColumn: LatestClosingPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinDaysToExpiry
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5f555b8b-8dfd-571c-a52a-98eafff11bc2
+		summarizeBy: none
+		sourceColumn: MinDaysToExpiry
+
+		annotation SummarizationSetBy = Automatic
+
+	column ComplianceStatus
+		dataType: string
+		lineageTag: e3175cd1-0c63-5c35-907c-3286d8864a9b
+		summarizeBy: none
+		sourceColumn: ComplianceStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard3_Batch_Traceability = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard3_Batch_Traceability.csv") else File.Contents(DataFolder & "Dashboard3_Batch_Traceability.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ProductionBatchID", type text}, {"ShipmentID", type text}, {"DeliveryDate", type date}, {"SKU", type text}, {"MedicineName", type text}, {"ColdStorageFlag", type text}, {"CarrierName", type text}, {"TransportMode", type text}, {"WarehouseID", type text}, {"WarehouseName", type text}, {"WarehouseLotID", type text}, {"OTIFFlag", type text}, {"ShippedPacks", Int64.Type}, {"DamagedPacks", Int64.Type}, {"FreightCostUSD", type number}, {"TransitReadings", Int64.Type}, {"TransitExcursions", Int64.Type}, {"MaxTransitShockG", type number}, {"LatestClosingPacks", Int64.Type}, {"MinDaysToExpiry", Int64.Type}, {"ComplianceStatus", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

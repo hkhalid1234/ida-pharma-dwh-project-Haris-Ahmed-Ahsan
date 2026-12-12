@@ -1,0 +1,147 @@
+table Dashboard3_Device_Health
+	lineageTag: bd1b9ef1-581c-5c18-a664-6ee60f5056d6
+
+	measure 'Active IoT Loggers' = SUM(Dashboard3_Device_Health[ActiveDevices])
+		formatString: #,0
+		lineageTag: 6d4f8527-e660-5caf-bc46-5d2ac4b8d785
+
+	measure 'Fleet Readings' = SUM(Dashboard3_Device_Health[TotalReadings])
+		formatString: #,0
+		lineageTag: 279d0601-d886-505d-94ef-c1a7c6a7dcf2
+
+	measure 'Fleet Avg Battery %' = DIVIDE(SUMX(Dashboard3_Device_Health, Dashboard3_Device_Health[AvgBatteryPct] * Dashboard3_Device_Health[TotalReadings]), [Fleet Readings])
+		formatString: 0.0
+		lineageTag: dec00c31-2df0-5d4d-9c05-97d7cd20d2b9
+
+	measure 'Fleet Avg Latency (s)' = DIVIDE(SUMX(Dashboard3_Device_Health, Dashboard3_Device_Health[AvgLatencySec] * Dashboard3_Device_Health[TotalReadings]), [Fleet Readings])
+		formatString: 0.0
+		lineageTag: b1cfa267-124b-536e-8ce4-33cdd70ff04d
+
+	measure 'Suspect Readings' = SUM(Dashboard3_Device_Health[SuspectReadings])
+		formatString: #,0
+		lineageTag: 0266797f-c851-5e14-b077-1062f20dfe0f
+
+	column AssetType
+		dataType: string
+		lineageTag: 38d3dd93-6d7d-5ef4-ac13-830598b57de2
+		summarizeBy: none
+		sourceColumn: AssetType
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeviceType
+		dataType: string
+		lineageTag: 11d3140a-e687-519b-9d0d-87d1427773e2
+		summarizeBy: none
+		sourceColumn: DeviceType
+
+		annotation SummarizationSetBy = Automatic
+
+	column LocationScope
+		dataType: string
+		lineageTag: a8a2cf01-0d7c-531b-b588-ce8c8727f94a
+		summarizeBy: none
+		sourceColumn: LocationScope
+
+		annotation SummarizationSetBy = Automatic
+
+	column StorageZoneID
+		dataType: string
+		lineageTag: 9f6abb6b-8f6d-54c9-93d8-769f08c50e2a
+		summarizeBy: none
+		sourceColumn: StorageZoneID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActiveDevices
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1bfd13ae-c284-5b58-a4ee-525fdd9fc8d9
+		summarizeBy: none
+		sourceColumn: ActiveDevices
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 75968465-b871-5f97-903f-ec6dc8f642c0
+		summarizeBy: none
+		sourceColumn: TotalReadings
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExcursionReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 67e7b031-841d-58fe-b39f-0efad77f950b
+		summarizeBy: none
+		sourceColumn: ExcursionReadings
+
+		annotation SummarizationSetBy = Automatic
+
+	column SuspectReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 16e00731-1a33-537e-a138-0043e1ee8cb8
+		summarizeBy: none
+		sourceColumn: SuspectReadings
+
+		annotation SummarizationSetBy = Automatic
+
+	column LateReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 361ed67a-ad1c-517c-baec-92cbb1520b50
+		summarizeBy: none
+		sourceColumn: LateReadings
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgBatteryPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 902eadad-7f1d-5314-8e84-e53af8a5b986
+		summarizeBy: none
+		sourceColumn: AvgBatteryPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgSignalDbm
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e3bf969e-1af1-54a7-ab1b-fe88fe61b62a
+		summarizeBy: none
+		sourceColumn: AvgSignalDbm
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgLatencySec
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 60499566-1066-5e76-8aed-1d779e596309
+		summarizeBy: none
+		sourceColumn: AvgLatencySec
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxShockG
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1f63bfff-c0e4-55b3-8311-d8c1a24a4975
+		summarizeBy: none
+		sourceColumn: MaxShockG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard3_Device_Health = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard3_Device_Health.csv") else File.Contents(DataFolder & "Dashboard3_Device_Health.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"AssetType", type text}, {"DeviceType", type text}, {"LocationScope", type text}, {"StorageZoneID", type text}, {"ActiveDevices", Int64.Type}, {"TotalReadings", Int64.Type}, {"ExcursionReadings", Int64.Type}, {"SuspectReadings", Int64.Type}, {"LateReadings", Int64.Type}, {"AvgBatteryPct", type number}, {"AvgSignalDbm", type number}, {"AvgLatencySec", type number}, {"MaxShockG", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

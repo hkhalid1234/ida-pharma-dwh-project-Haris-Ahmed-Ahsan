@@ -36,4 +36,8 @@ fi
 if [ ! -f data/raw/05_pharmacy_sales_data.csv ] && [ -f data/raw/05_pharmacy_sales_data.csv.gz ]; then
   gunzip -k data/raw/05_pharmacy_sales_data.csv.gz
 fi
+# same for the Phase 3 IoT stream (75 MB)
+if [ ! -f data/raw/07_iot_streaming_data.csv ] && [ -f data/raw/07_iot_streaming_data.csv.gz ]; then
+  gunzip -k data/raw/07_iot_streaming_data.csv.gz
+fi
 echo "Setup done. Next: bash scripts/start_airflow.sh"
