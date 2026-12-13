@@ -78,6 +78,7 @@ Test without Airflow: `.venv/bin/python tests/test_ier_pipeline.py`.
 | Report | [`Milestone.4.Report.pdf`](Milestone.4.Report.pdf) |
 | Excel (DWH) | [`Milestone.4.EET.DWH.Excel.xlsx`](Milestone.4.EET.DWH.Excel.xlsx) |
 | Excel (BI) | [`Milestone.4.EET.BI.Excel.xlsx`](Milestone.4.EET.BI.Excel.xlsx) |
+| Video | [`Milestone.4.EET.DWH.BI.Video.mp4`](Milestone.4.EET.DWH.BI.Video.mp4) |
 | Code | DAG [`dags/eet_phase3_dag.py`](dags/eet_phase3_dag.py), logic and SQL in [`include/eet/`](include/eet/), ingestion API [`api/ingest_api.py`](api/ingest_api.py) (`?mart=eet`), Power BI project [`powerbi/EET_BI/`](powerbi/EET_BI/), test [`tests/test_eet_pipeline.py`](tests/test_eet_pipeline.py) |
 
 ```
