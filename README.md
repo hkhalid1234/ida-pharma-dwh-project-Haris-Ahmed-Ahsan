@@ -111,6 +111,44 @@ On Windows without Airflow the same stages can be run with `python scripts\run_e
 (or the `scripts\*.ps1` wrappers); it falls back to SQLite when Postgres is not installed.
 Test without Airflow: `.venv/bin/python tests/test_eet_pipeline.py`.
 
+## Milestone 5 Deliverables (Phase 4 Bonus: All Integrated Enterprise Fact Constellation)
+
+| Deliverable | File / Location |
+| :--- | :--- |
+| Report | [`Milestone.5.Report.pdf`](Milestone.5.Report.pdf) |
+| Excel (DWH) | [`Milestone.5.AI.DWH.Excel.xlsx`](Milestone.5.AI.DWH.Excel.xlsx) |
+| Excel (BI) | [`Milestone.5.AI.BI.Excel.xlsx`](Milestone.5.AI.BI.Excel.xlsx) |
+| Video | [`Milestone.5.AI.DWH.BI.Video.mp4`](Milestone.5.AI.DWH.BI.Video.mp4) |
+| Code | DAG [`dags/ai_phase4_dag.py`](dags/ai_phase4_dag.py), logic and SQL in [`include/ai/`](include/ai/), ingestion API [`api/ingest_api.py`](api/ingest_api.py) (`?mart=ai`), Power BI project [`powerbi/AI_BI/`](powerbi/AI_BI/), test [`tests/test_ai_pipeline.py`](tests/test_ai_pipeline.py) |
+
+```
+Upstream check (7 raw feeds, SDI/IER/EET marts) -> Multi-threaded 24/7 stream simulator (ThreadPoolExecutor 7 feeds)
+  -> File-watcher sensor -> Postgres staging + QA validation (stg_rejects)
+  -> Transform (9 conformed dims, SCD 1/2, 6 domain junk dims) -> DuckDB 6-Fact Constellation
+     (FactManufacturing, FactManufacturerDelivery, FactWarehouseInventory, FactIoTTelemetry, FactPharmacySales, FactHospitalDemand)
+  -> Query layer (11 indexes, 4 enterprise summaries, Hive-partitioned Parquet, 6 Base vs Opt benchmarks)
+  -> storage & Airflow SLA monitor (ops_sla_events) -> bi_export -> Power BI (4 pages: 360 Control Tower + DE/SLA Observability)
+```
+
+Run it (after the one-time setup and `start_airflow.sh` below):
+```bash
+bash scripts/serve_ai_bi.sh
+```
+```bash
+bash scripts/reset_ai_pipeline.sh && bash scripts/run_ai_refresh.sh 0
+```
+```bash
+bash scripts/run_ai_refresh.sh 1
+```
+```bash
+bash scripts/run_ai_refresh.sh 2
+```
+Open `powerbi/AI_BI/AI_BI.pbip` in Power BI Desktop and press Refresh after each run (it reads `http://localhost:8768/`).
+Expected after refresh 2: 1,013,972 cumulative fact rows (601 manufacturing, 1,065 delivery, 120,776 warehouse snapshots,
+307,199 IoT readings, 555,603 pharmacy sales, 28,728 hospital demand), 697,470 closing packs, $20,439.50 expiry risk <=180d,
+3 medicines with SCD Type 2 versions, 957 loggers, 0 orphan keys, 100% Airflow SLA compliance, data up to 28 Feb 2026.
+Test without Airflow: `.venv/bin/python tests/test_ai_pipeline.py`.
+
 ## Repository layout
 | Path | Purpose |
 |---|---|
