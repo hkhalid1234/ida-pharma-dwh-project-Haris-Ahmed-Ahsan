@@ -1,0 +1,99 @@
+table DE_Query_Performance
+	lineageTag: fc312101-916c-5bac-b01f-ca8c1cba213f
+
+	measure 'Avg Query Latency ms' = AVERAGE(DE_Query_Performance[AvgMs])
+		formatString: 0.0
+		lineageTag: 77762b5f-727f-57e1-ab59-664daa198f73
+
+	measure 'Max Query Speedup' = MAX(DE_Query_Performance[SpeedupX])
+		formatString: 0.0"x"
+		lineageTag: 2dfeafed-a3ee-5f94-a0ea-8cb77c651e2b
+
+	column QueryKey
+		dataType: string
+		lineageTag: 876b5958-60b1-5198-8087-533dd7c41b28
+		summarizeBy: none
+		sourceColumn: QueryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column VariantKey
+		dataType: string
+		lineageTag: 6e2de929-adb1-5b4f-9df6-1bdffb420de8
+		summarizeBy: none
+		sourceColumn: VariantKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgMs
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0a6311ba-85b6-5a76-9926-6c7e1b687f81
+		summarizeBy: sum
+		sourceColumn: AvgMs
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinMs
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f8c42715-9a50-55a4-a98c-f05cd12f8a76
+		summarizeBy: sum
+		sourceColumn: MinMs
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxMs
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 588ce3c5-03d6-524f-9e95-69589b503172
+		summarizeBy: sum
+		sourceColumn: MaxMs
+
+		annotation SummarizationSetBy = Automatic
+
+	column RowsReturned
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9916bce0-a98a-5bdb-ad1f-399b86123629
+		summarizeBy: sum
+		sourceColumn: RowsReturned
+
+		annotation SummarizationSetBy = Automatic
+
+	column QueryLabel
+		dataType: string
+		lineageTag: a5748433-f950-5e0b-a61e-d06368ebd59e
+		summarizeBy: none
+		sourceColumn: QueryLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column VariantLabel
+		dataType: string
+		lineageTag: 07c21fc0-080f-5b91-9479-802784eeb65b
+		summarizeBy: none
+		sourceColumn: VariantLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpeedupX
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 09dd1ce6-c820-5725-92c9-7df14f14c075
+		summarizeBy: none
+		sourceColumn: SpeedupX
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DE_Query_Performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "DE_Query_Performance.csv") else File.Contents(DataFolder & "DE_Query_Performance.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"QueryKey", type text}, {"VariantKey", type text}, {"AvgMs", type number}, {"MinMs", type number}, {"MaxMs", type number}, {"RowsReturned", Int64.Type}, {"QueryLabel", type text}, {"VariantLabel", type text}, {"SpeedupX", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

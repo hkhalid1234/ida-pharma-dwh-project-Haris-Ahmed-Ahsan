@@ -1,0 +1,72 @@
+table DE_Storage_And_SLA
+	lineageTag: 3cffbbc5-e19c-5253-af37-4ecb8bb4d428
+
+	column MeasuredAt
+		dataType: string
+		lineageTag: 4c72f148-7907-5612-b5ac-2c5757647a0c
+		summarizeBy: none
+		sourceColumn: MeasuredAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Layer
+		dataType: string
+		lineageTag: 1131a3f0-a1aa-5cf1-adc2-bfe60d92b9be
+		summarizeBy: none
+		sourceColumn: Layer
+
+		annotation SummarizationSetBy = Automatic
+
+	column ObjectName
+		dataType: string
+		lineageTag: 58dbf999-faa9-50e4-8672-2aa63143e96b
+		summarizeBy: none
+		sourceColumn: ObjectName
+
+		annotation SummarizationSetBy = Automatic
+
+	column RowCount
+		dataType: int64
+		formatString: #,0
+		lineageTag: 412c8442-2e25-5cf4-b320-fa71eec27dd4
+		summarizeBy: sum
+		sourceColumn: RowCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column SizeMB
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 19cbe903-7181-5481-9972-1433f9753d20
+		summarizeBy: sum
+		sourceColumn: SizeMB
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinDate
+		dataType: string
+		lineageTag: 1aab251b-be77-5117-883c-a26b1236c5e6
+		summarizeBy: none
+		sourceColumn: MinDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxDate
+		dataType: string
+		lineageTag: 7cbef346-7c14-5204-af85-0ddff82e9009
+		summarizeBy: none
+		sourceColumn: MaxDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DE_Storage_And_SLA = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "DE_Storage_And_SLA.csv") else File.Contents(DataFolder & "DE_Storage_And_SLA.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"MeasuredAt", type text}, {"Layer", type text}, {"ObjectName", type text}, {"RowCount", Int64.Type}, {"SizeMB", type number}, {"MinDate", type text}, {"MaxDate", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

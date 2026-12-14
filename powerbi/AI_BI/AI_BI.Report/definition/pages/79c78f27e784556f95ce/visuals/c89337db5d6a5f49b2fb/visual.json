@@ -1,0 +1,229 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "c89337db5d6a5f49b2fb",
+  "position": {
+    "x": 20,
+    "y": 655,
+    "z": 12000,
+    "width": 860,
+    "height": 405,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Pipeline_SLA_Summary"
+                    }
+                  },
+                  "Property": "BatchID"
+                }
+              },
+              "queryRef": "DE_Pipeline_SLA_Summary.BatchID",
+              "nativeQueryRef": "Batch",
+              "displayName": "Batch"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Pipeline_SLA_Summary"
+                    }
+                  },
+                  "Property": "StageName"
+                }
+              },
+              "queryRef": "DE_Pipeline_SLA_Summary.StageName",
+              "nativeQueryRef": "Pipeline Stage",
+              "displayName": "Pipeline Stage"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Pipeline_SLA_Summary"
+                    }
+                  },
+                  "Property": "DurationSeconds"
+                }
+              },
+              "queryRef": "DE_Pipeline_SLA_Summary.DurationSeconds",
+              "nativeQueryRef": "Duration s",
+              "displayName": "Duration s"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Pipeline_SLA_Summary"
+                    }
+                  },
+                  "Property": "SLATargetSeconds"
+                }
+              },
+              "queryRef": "DE_Pipeline_SLA_Summary.SLATargetSeconds",
+              "nativeQueryRef": "SLA Target s",
+              "displayName": "SLA Target s"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Pipeline_SLA_Summary"
+                    }
+                  },
+                  "Property": "MetSLA"
+                }
+              },
+              "queryRef": "DE_Pipeline_SLA_Summary.MetSLA",
+              "nativeQueryRef": "Met SLA",
+              "displayName": "Met SLA"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Pipeline_SLA_Summary"
+                    }
+                  },
+                  "Property": "RetriesUsed"
+                }
+              },
+              "queryRef": "DE_Pipeline_SLA_Summary.RetriesUsed",
+              "nativeQueryRef": "Retries",
+              "displayName": "Retries"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Pipeline_SLA_Summary"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "DE_Pipeline_SLA_Summary.Status",
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DE_Pipeline_SLA_Summary"
+                  }
+                },
+                "Property": "LoggedAt"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Airflow stage SLA compliance & retry policy audit'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

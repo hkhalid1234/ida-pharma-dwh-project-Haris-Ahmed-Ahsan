@@ -1,0 +1,289 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "031c07b1bf615c71920f",
+  "position": {
+    "x": 20,
+    "y": 235,
+    "z": 8000,
+    "width": 1560,
+    "height": 460,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Enterprise_Traceability"
+                    }
+                  },
+                  "Property": "ShipmentID"
+                }
+              },
+              "queryRef": "Dashboard3_Enterprise_Traceability.ShipmentID",
+              "nativeQueryRef": "Shipment",
+              "displayName": "Shipment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Enterprise_Traceability"
+                    }
+                  },
+                  "Property": "ProductionBatchID"
+                }
+              },
+              "queryRef": "Dashboard3_Enterprise_Traceability.ProductionBatchID",
+              "nativeQueryRef": "Batch ID",
+              "displayName": "Batch ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Enterprise_Traceability"
+                    }
+                  },
+                  "Property": "MedName"
+                }
+              },
+              "queryRef": "Dashboard3_Enterprise_Traceability.MedName",
+              "nativeQueryRef": "Medicine",
+              "displayName": "Medicine"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Enterprise_Traceability"
+                    }
+                  },
+                  "Property": "CarrierName"
+                }
+              },
+              "queryRef": "Dashboard3_Enterprise_Traceability.CarrierName",
+              "nativeQueryRef": "Carrier",
+              "displayName": "Carrier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Enterprise_Traceability"
+                    }
+                  },
+                  "Property": "WarehouseID"
+                }
+              },
+              "queryRef": "Dashboard3_Enterprise_Traceability.WarehouseID",
+              "nativeQueryRef": "WH",
+              "displayName": "WH"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Enterprise_Traceability"
+                    }
+                  },
+                  "Property": "DeliveryDate"
+                }
+              },
+              "queryRef": "Dashboard3_Enterprise_Traceability.DeliveryDate",
+              "nativeQueryRef": "Delivery Date",
+              "displayName": "Delivery Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Enterprise_Traceability"
+                    }
+                  },
+                  "Property": "OTIFFlag"
+                }
+              },
+              "queryRef": "Dashboard3_Enterprise_Traceability.OTIFFlag",
+              "nativeQueryRef": "OTIF",
+              "displayName": "OTIF"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Enterprise_Traceability"
+                    }
+                  },
+                  "Property": "TransitExcursions"
+                }
+              },
+              "queryRef": "Dashboard3_Enterprise_Traceability.TransitExcursions",
+              "nativeQueryRef": "IoT Alerts",
+              "displayName": "IoT Alerts"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Enterprise_Traceability"
+                    }
+                  },
+                  "Property": "LatestClosingPacks"
+                }
+              },
+              "queryRef": "Dashboard3_Enterprise_Traceability.LatestClosingPacks",
+              "nativeQueryRef": "WH Packs",
+              "displayName": "WH Packs"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Enterprise_Traceability"
+                    }
+                  },
+                  "Property": "DownstreamSoldPacks"
+                }
+              },
+              "queryRef": "Dashboard3_Enterprise_Traceability.DownstreamSoldPacks",
+              "nativeQueryRef": "Retail Sold",
+              "displayName": "Retail Sold"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Enterprise_Traceability"
+                    }
+                  },
+                  "Property": "ComplianceStatus"
+                }
+              },
+              "queryRef": "Dashboard3_Enterprise_Traceability.ComplianceStatus",
+              "nativeQueryRef": "Compliance Status",
+              "displayName": "Compliance Status"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard3_Enterprise_Traceability"
+                  }
+                },
+                "Property": "DeliveryDate"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Enterprise end-to-end genealogy ledger (Production -> Cold Transit -> Warehouse -> Pharmacy)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

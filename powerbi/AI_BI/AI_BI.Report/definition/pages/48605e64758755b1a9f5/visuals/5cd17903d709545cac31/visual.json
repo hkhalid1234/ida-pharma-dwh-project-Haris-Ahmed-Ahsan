@@ -1,0 +1,226 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "5cd17903d709545cac31",
+  "position": {
+    "x": 20,
+    "y": 655,
+    "z": 11000,
+    "width": 860,
+    "height": 405,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Warehouse_Balance"
+                    }
+                  },
+                  "Property": "WarehouseID"
+                }
+              },
+              "queryRef": "Dashboard2_Warehouse_Balance.WarehouseID",
+              "nativeQueryRef": "WH",
+              "displayName": "WH"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Warehouse_Balance"
+                    }
+                  },
+                  "Property": "City"
+                }
+              },
+              "queryRef": "Dashboard2_Warehouse_Balance.City",
+              "nativeQueryRef": "City",
+              "displayName": "City"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Warehouse_Balance"
+                    }
+                  },
+                  "Property": "CapacityUtilizationPct"
+                }
+              },
+              "queryRef": "Dashboard2_Warehouse_Balance.CapacityUtilizationPct",
+              "nativeQueryRef": "Util %",
+              "displayName": "Util %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Warehouse_Balance"
+                    }
+                  },
+                  "Property": "FEFOCompliancePct"
+                }
+              },
+              "queryRef": "Dashboard2_Warehouse_Balance.FEFOCompliancePct",
+              "nativeQueryRef": "FEFO %",
+              "displayName": "FEFO %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Warehouse_Balance"
+                    }
+                  },
+                  "Property": "StockoutEvents"
+                }
+              },
+              "queryRef": "Dashboard2_Warehouse_Balance.StockoutEvents",
+              "nativeQueryRef": "Stockouts",
+              "displayName": "Stockouts"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Warehouse_Balance"
+                    }
+                  },
+                  "Property": "InboundOTIFPct"
+                }
+              },
+              "queryRef": "Dashboard2_Warehouse_Balance.InboundOTIFPct",
+              "nativeQueryRef": "OTIF %",
+              "displayName": "OTIF %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Warehouse_Balance"
+                    }
+                  },
+                  "Property": "ZoneExcursions"
+                }
+              },
+              "queryRef": "Dashboard2_Warehouse_Balance.ZoneExcursions",
+              "nativeQueryRef": "Zone Breaches",
+              "displayName": "Zone Breaches"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard2_Warehouse_Balance"
+                    }
+                  },
+                  "Property": "Expiry180dValueUSD"
+                }
+              },
+              "queryRef": "Dashboard2_Warehouse_Balance.Expiry180dValueUSD",
+              "nativeQueryRef": "Expiry 180d $",
+              "displayName": "Expiry 180d $"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Warehouse health summary (stockouts, capacity, OTIF & zone excursions)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

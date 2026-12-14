@@ -1,0 +1,225 @@
+table Dashboard1_Enterprise_KPIs
+	lineageTag: 42c99c7d-ee83-577e-bb43-141a97149129
+
+	measure 'Closing Stock Packs' = SUM(Dashboard1_Enterprise_KPIs[ClosingStockPacks])
+		formatString: #,0
+		lineageTag: cf0f9882-5b77-5da0-8448-00a642ef9808
+
+	measure 'Inventory Value USD' = SUM(Dashboard1_Enterprise_KPIs[InventoryValueUSD])
+		formatString: \$#,0
+		lineageTag: 58542723-c0c9-5aee-853a-d3ccba7d18ae
+
+	measure 'Expiry At Risk 180d USD' = SUM(Dashboard1_Enterprise_KPIs[ExpiryAtRisk180dUSD])
+		formatString: \$#,0
+		lineageTag: 75c8b473-c967-570a-ac15-01fdd1a833cf
+
+	measure 'Hospital Service Level %' = DIVIDE(AVERAGE(Dashboard1_Enterprise_KPIs[HospitalServiceLevelPct]), 100)
+		formatString: 0.0%
+		lineageTag: 43a60542-7317-5de5-bec3-830a647dcf91
+
+	measure 'Carrier OTIF %' = DIVIDE(AVERAGE(Dashboard1_Enterprise_KPIs[CarrierOTIFPct]), 100)
+		formatString: 0.0%
+		lineageTag: 87ee6c40-1145-5dae-88da-93abf0dde79b
+
+	measure 'Stockout Rate %' = DIVIDE(AVERAGE(Dashboard1_Enterprise_KPIs[StockoutRatePct]), 100)
+		formatString: 0.00%
+		lineageTag: ee907051-5524-5b77-9c17-6381b69d5ccf
+
+	measure 'FEFO Compliance %' = DIVIDE(AVERAGE(Dashboard1_Enterprise_KPIs[FEFOCompliancePct]), 100)
+		formatString: 0.0%
+		lineageTag: 96209e4d-2759-526b-ba38-fef0d11365ae
+
+	measure 'Cold-Chain Compliance %' = DIVIDE(AVERAGE(Dashboard1_Enterprise_KPIs[ColdChainCompliancePct]), 100)
+		formatString: 0.00%
+		lineageTag: 4adadc8d-2d57-51c1-aa76-0fbd031f38d9
+
+	measure 'Manufacturing Yield %' = DIVIDE(AVERAGE(Dashboard1_Enterprise_KPIs[MfgYieldPct]), 100)
+		formatString: 0.0%
+		lineageTag: 2d4b7b97-9c8a-5ad5-bf92-fcba801f4c0f
+
+	measure 'Pharmacy Net Sales USD' = SUM(Dashboard1_Enterprise_KPIs[PharmacyNetSalesUSD])
+		formatString: \$#,0
+		lineageTag: f9df17db-bc8c-58ff-963a-06e618a5f693
+
+	measure 'Hospital Unfulfilled Packs' = SUM(Dashboard1_Enterprise_KPIs[HospitalUnfulfilledPacks])
+		formatString: #,0
+		lineageTag: f234f5a9-c90b-58b7-bba8-1163997e1836
+
+	measure 'Latest Batch' = MAX(Dashboard1_Enterprise_KPIs[LatestBatch])
+		lineageTag: 70a5df61-3cf4-5d99-a072-82b7e5a0e036
+
+	measure 'Data Up To' = FORMAT(MAX(Dashboard1_Enterprise_KPIs[DataUpTo]), "dd mmm yyyy")
+		lineageTag: 0df83c35-16bb-5aab-87ba-7078e8852c6a
+
+	column ClosingStockPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: a55be4be-bb27-531b-99da-165a31ef1f9b
+		summarizeBy: sum
+		sourceColumn: ClosingStockPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column InventoryValueUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2de8a54b-4c77-58e2-afd3-baef63f8b8c9
+		summarizeBy: sum
+		sourceColumn: InventoryValueUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiryAtRisk90dUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b893050a-ee77-50a9-9fd2-09f899330e87
+		summarizeBy: sum
+		sourceColumn: ExpiryAtRisk90dUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiryAtRisk180dUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: fe350456-27e4-54d0-865c-2c94f05b305f
+		summarizeBy: sum
+		sourceColumn: ExpiryAtRisk180dUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockoutRatePct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 692f9109-f07c-5339-8a05-8f3dbd4e2487
+		summarizeBy: sum
+		sourceColumn: StockoutRatePct
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEFOCompliancePct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 59cb5711-dd2e-50c4-96ab-75d559ab3566
+		summarizeBy: sum
+		sourceColumn: FEFOCompliancePct
+
+		annotation SummarizationSetBy = Automatic
+
+	column ColdChainCompliancePct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 71f1f72c-fd50-5905-bb92-caf87be37797
+		summarizeBy: sum
+		sourceColumn: ColdChainCompliancePct
+
+		annotation SummarizationSetBy = Automatic
+
+	column CarrierOTIFPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6711ac8c-d788-5179-b683-044f7487ce4c
+		summarizeBy: sum
+		sourceColumn: CarrierOTIFPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column MfgYieldPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4b53af1d-2588-5db1-8524-22e8223e4592
+		summarizeBy: sum
+		sourceColumn: MfgYieldPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column PharmacySoldPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 77d42550-2e0a-57ef-ad89-810d55915d36
+		summarizeBy: sum
+		sourceColumn: PharmacySoldPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column PharmacyNetSalesUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e0458462-672c-5cf9-b2a0-597da4878f52
+		summarizeBy: sum
+		sourceColumn: PharmacyNetSalesUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column HospitalRequestedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 53e981c4-c6f9-5fed-bbe9-bb5ce5e2a605
+		summarizeBy: sum
+		sourceColumn: HospitalRequestedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column HospitalUnfulfilledPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: cb941d69-1125-5258-80b4-28b7ed7d6c48
+		summarizeBy: sum
+		sourceColumn: HospitalUnfulfilledPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column HospitalServiceLevelPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9b21002f-ccef-5be7-a087-46c3059510cc
+		summarizeBy: sum
+		sourceColumn: HospitalServiceLevelPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalIoTReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: e7c7ddbd-3457-5735-859a-cf1de21bfb92
+		summarizeBy: sum
+		sourceColumn: TotalIoTReadings
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalIoTExcursions
+		dataType: int64
+		formatString: #,0
+		lineageTag: 836ff9fb-90f6-5bae-9276-52231c37c4f0
+		summarizeBy: sum
+		sourceColumn: TotalIoTExcursions
+
+		annotation SummarizationSetBy = Automatic
+
+	column LatestBatch
+		dataType: string
+		lineageTag: 0069d7ab-344e-54e6-b44c-8383483ec35b
+		summarizeBy: none
+		sourceColumn: LatestBatch
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataUpTo
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: bd1d198a-04a2-55e7-a2c1-0096a1e5677e
+		summarizeBy: none
+		sourceColumn: DataUpTo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard1_Enterprise_KPIs = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard1_Enterprise_KPIs.csv") else File.Contents(DataFolder & "Dashboard1_Enterprise_KPIs.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ClosingStockPacks", Int64.Type}, {"InventoryValueUSD", type number}, {"ExpiryAtRisk90dUSD", type number}, {"ExpiryAtRisk180dUSD", type number}, {"StockoutRatePct", type number}, {"FEFOCompliancePct", type number}, {"ColdChainCompliancePct", type number}, {"CarrierOTIFPct", type number}, {"MfgYieldPct", type number}, {"PharmacySoldPacks", Int64.Type}, {"PharmacyNetSalesUSD", type number}, {"HospitalRequestedPacks", Int64.Type}, {"HospitalUnfulfilledPacks", Int64.Type}, {"HospitalServiceLevelPct", type number}, {"TotalIoTReadings", Int64.Type}, {"TotalIoTExcursions", Int64.Type}, {"LatestBatch", type text}, {"DataUpTo", type date}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

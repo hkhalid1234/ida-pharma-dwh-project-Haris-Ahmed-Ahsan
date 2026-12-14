@@ -1,0 +1,159 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "75267a11f6b1542ea3f3",
+  "position": {
+    "x": 1290,
+    "y": 235,
+    "z": 11000,
+    "width": 610,
+    "height": 405,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Streaming_Ingestion"
+                    }
+                  },
+                  "Property": "MicroBatchNo"
+                }
+              },
+              "queryRef": "DE_Streaming_Ingestion.MicroBatchNo",
+              "nativeQueryRef": "Micro-batch #",
+              "displayName": "Micro-batch #"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Streaming_Ingestion"
+                    }
+                  },
+                  "Property": "BatchID"
+                }
+              },
+              "queryRef": "DE_Streaming_Ingestion.BatchID",
+              "nativeQueryRef": "Batch",
+              "displayName": "Batch"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Streaming_Ingestion"
+                    }
+                  },
+                  "Property": "Avg Stream Throughput EPS"
+                }
+              },
+              "queryRef": "DE_Streaming_Ingestion.Avg Stream Throughput EPS",
+              "nativeQueryRef": "Events / sec",
+              "displayName": "Events / sec"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'IoT micro-batch streaming throughput (EPS) by batch'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

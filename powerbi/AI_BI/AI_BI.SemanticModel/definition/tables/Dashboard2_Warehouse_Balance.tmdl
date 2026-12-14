@@ -1,0 +1,152 @@
+table Dashboard2_Warehouse_Balance
+	lineageTag: 7ff9e2e9-7fd5-565d-93c5-959bbb42db14
+
+	measure 'WH Capacity Packs' = SUM(Dashboard2_Warehouse_Balance[CapacityPacks])
+		formatString: #,0
+		lineageTag: 8c64ae46-e8c1-5efb-9b19-b402290880d5
+
+	measure 'WH Closing Stock' = SUM(Dashboard2_Warehouse_Balance[LatestClosingPacks])
+		formatString: #,0
+		lineageTag: d3f1d085-5fa5-5a3e-a05a-c8e2051b1d2a
+
+	column WarehouseID
+		dataType: string
+		lineageTag: 1dc4cbb9-d4d0-5dae-ada6-e9a14cefa5a1
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseName
+		dataType: string
+		lineageTag: d55df25c-d113-5869-8082-7b2104d763aa
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 5b141939-f9b1-513f-b919-31ebaf2188ec
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column StateCode
+		dataType: string
+		lineageTag: afc73bd7-6dfd-58d2-ad73-f6ec01ea6b47
+		summarizeBy: none
+		sourceColumn: StateCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 8997ad10-3971-5bdd-bfe4-2d644255599e
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column CapacityPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: e6c9aced-ce62-5fa3-9d8c-8de253c561c7
+		summarizeBy: sum
+		sourceColumn: CapacityPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column LatestClosingPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: a2e202c6-a359-5274-b5c8-ef22b92c4cb9
+		summarizeBy: sum
+		sourceColumn: LatestClosingPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column CapacityUtilizationPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1f301611-21be-5ec5-b763-013c03c097eb
+		summarizeBy: sum
+		sourceColumn: CapacityUtilizationPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column Expiry180dValueUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5ff28943-0b82-5493-84c3-5dfbb2e28100
+		summarizeBy: sum
+		sourceColumn: Expiry180dValueUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockoutEvents
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8f8eb643-eea7-5d2f-8de2-84943ca93c1e
+		summarizeBy: sum
+		sourceColumn: StockoutEvents
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEFOCompliancePct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 20757a81-001e-5ad4-ac3d-3f3d29599988
+		summarizeBy: sum
+		sourceColumn: FEFOCompliancePct
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalExpiredPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: de4adaf0-25fc-58d0-91f7-d47c1a767678
+		summarizeBy: sum
+		sourceColumn: TotalExpiredPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column InboundOTIFPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0cd89e4f-35fa-5762-90f8-d2fcbf37b296
+		summarizeBy: sum
+		sourceColumn: InboundOTIFPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZoneReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1bb568d4-4078-5060-b1ef-60be0fa13ef0
+		summarizeBy: sum
+		sourceColumn: ZoneReadings
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZoneExcursions
+		dataType: int64
+		formatString: #,0
+		lineageTag: 76616e54-a3ea-5e38-abfa-573a713d29c8
+		summarizeBy: sum
+		sourceColumn: ZoneExcursions
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard2_Warehouse_Balance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard2_Warehouse_Balance.csv") else File.Contents(DataFolder & "Dashboard2_Warehouse_Balance.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"WarehouseID", type text}, {"WarehouseName", type text}, {"City", type text}, {"StateCode", type text}, {"Region", type text}, {"CapacityPacks", Int64.Type}, {"LatestClosingPacks", Int64.Type}, {"CapacityUtilizationPct", type number}, {"Expiry180dValueUSD", type number}, {"StockoutEvents", Int64.Type}, {"FEFOCompliancePct", type number}, {"TotalExpiredPacks", Int64.Type}, {"InboundOTIFPct", type number}, {"ZoneReadings", Int64.Type}, {"ZoneExcursions", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

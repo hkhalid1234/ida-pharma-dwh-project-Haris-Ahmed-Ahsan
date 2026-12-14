@@ -18,11 +18,14 @@ from ier import config as ier_config, ingestion as ier_ingestion  # noqa: E402
 from ier.db import Db as IerDb  # noqa: E402
 from eet import config as eet_config, ingestion as eet_ingestion  # noqa: E402
 from eet.db import Db as EetDb  # noqa: E402
+from ai import config as ai_config, ingestion as ai_ingestion  # noqa: E402
+from ai.db import Db as AiDb  # noqa: E402
 
 MARTS = {
     "sdi": (config, ingestion, Db),
     "ier": (ier_config, ier_ingestion, IerDb),
     "eet": (eet_config, eet_ingestion, EetDb),
+    "ai": (ai_config, ai_ingestion, AiDb),
 }
 
 

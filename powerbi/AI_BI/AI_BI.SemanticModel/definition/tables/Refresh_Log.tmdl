@@ -1,0 +1,128 @@
+table Refresh_Log
+	lineageTag: 9f73399d-bfc7-5497-aa28-2ada3245c0fa
+
+	measure 'Cumulative Enterprise Rows' = MAX(Refresh_Log[CumulativeFactRows])
+		formatString: #,0
+		lineageTag: 9730cc95-95fe-59b7-80a5-3f04d8729e82
+
+	measure 'Refresh Batch Count' = COUNTROWS(Refresh_Log)
+		formatString: #,0
+		lineageTag: 4f826359-7714-5fe4-bb11-ce1885f7ddd7
+
+	column BatchID
+		dataType: string
+		lineageTag: faf79d7f-c494-59ea-a3c1-4b6634267668
+		summarizeBy: none
+		sourceColumn: BatchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoadedAt
+		dataType: string
+		lineageTag: 73ee8469-5feb-517a-a298-910ec701ef14
+		summarizeBy: none
+		sourceColumn: LoadedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	column MfgRowsLoaded
+		dataType: int64
+		formatString: #,0
+		lineageTag: 959ecff3-df35-5271-af30-db92fc049c24
+		summarizeBy: sum
+		sourceColumn: MfgRowsLoaded
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveryRowsLoaded
+		dataType: int64
+		formatString: #,0
+		lineageTag: 57220cdf-98f6-50d1-8c89-ba3dda541478
+		summarizeBy: sum
+		sourceColumn: DeliveryRowsLoaded
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseRowsLoaded
+		dataType: int64
+		formatString: #,0
+		lineageTag: 77452611-3943-547b-ad5a-bbaf17b912a5
+		summarizeBy: sum
+		sourceColumn: WarehouseRowsLoaded
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesRowsLoaded
+		dataType: int64
+		formatString: #,0
+		lineageTag: 43fa1dab-d3cc-502e-9e24-544167c66d48
+		summarizeBy: sum
+		sourceColumn: SalesRowsLoaded
+
+		annotation SummarizationSetBy = Automatic
+
+	column DemandRowsLoaded
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2ecaf599-6045-5852-afe2-a3b06537229a
+		summarizeBy: sum
+		sourceColumn: DemandRowsLoaded
+
+		annotation SummarizationSetBy = Automatic
+
+	column IoTRowsLoaded
+		dataType: int64
+		formatString: #,0
+		lineageTag: fa6b6f78-102a-5a01-bce3-50f1bd266215
+		summarizeBy: sum
+		sourceColumn: IoTRowsLoaded
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedicineVersionsAdded
+		dataType: int64
+		formatString: #,0
+		lineageTag: ed37e065-1fc7-5386-bada-28ae4b73f40c
+		summarizeBy: sum
+		sourceColumn: MedicineVersionsAdded
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeviceVersionsAdded
+		dataType: int64
+		formatString: #,0
+		lineageTag: af65b5c9-6ada-5945-9309-2d50fc3de33c
+		summarizeBy: sum
+		sourceColumn: DeviceVersionsAdded
+
+		annotation SummarizationSetBy = Automatic
+
+	column CumulativeFactRows
+		dataType: int64
+		formatString: #,0
+		lineageTag: c7ac4586-60ee-5ca3-b9b6-5027c2fea565
+		summarizeBy: sum
+		sourceColumn: CumulativeFactRows
+
+		annotation SummarizationSetBy = Automatic
+
+	column LatestInventoryDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 68e7a2e5-f2f4-55c6-aa5b-2576df12329f
+		summarizeBy: none
+		sourceColumn: LatestInventoryDate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Refresh_Log = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Refresh_Log.csv") else File.Contents(DataFolder & "Refresh_Log.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"BatchID", type text}, {"LoadedAt", type text}, {"MfgRowsLoaded", Int64.Type}, {"DeliveryRowsLoaded", Int64.Type}, {"WarehouseRowsLoaded", Int64.Type}, {"SalesRowsLoaded", Int64.Type}, {"DemandRowsLoaded", Int64.Type}, {"IoTRowsLoaded", Int64.Type}, {"MedicineVersionsAdded", Int64.Type}, {"DeviceVersionsAdded", Int64.Type}, {"CumulativeFactRows", Int64.Type}, {"LatestInventoryDate", type date}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

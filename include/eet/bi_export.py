@@ -224,6 +224,7 @@ def export_ops(db, out_dir: Path, batch: str | None = None) -> dict:
                p95_e2e_latency_sec AS "P95LatencySec", status AS "Status",
                CAST(ingested_at AS VARCHAR(30)) AS "IngestedAt"
         FROM ops_stream_load_log
+        WHERE stream_name = 'mqtt/pharma/iot_telemetry'   -- the log is shared with the Phase 4 (AI) stream
         ORDER BY ingested_at, micro_batch_no""")
     if len(strm):
         strm["WindowLabel"] = strm["BatchID"].astype(str) + "-MB" + strm["MicroBatchNo"].astype(str).str.zfill(2)
@@ -257,7 +258,7 @@ def export_ops(db, out_dir: Path, batch: str | None = None) -> dict:
                        WHERE m.layer IN ('staging', 'warehouse')
                          AND m.object_name NOT IN ('stg_rejects', 'postgres_database_total')
                          AND m.measured_at IN
-                             (SELECT measured_at FROM ops_storage_metrics WHERE object_name = 'FactIoTTelemetry')""")
+                             (SELECT measured_at FROM ops_storage_metrics WHERE object_name = 'FactLotTraceability')""")
     cols = ["Layer", "ObjectName", "RowsINIT", "RowsR01", "RowsR02", "LatestSizeMB"]
     storage = pd.DataFrame(columns=cols)
     if len(st) and len(runs):

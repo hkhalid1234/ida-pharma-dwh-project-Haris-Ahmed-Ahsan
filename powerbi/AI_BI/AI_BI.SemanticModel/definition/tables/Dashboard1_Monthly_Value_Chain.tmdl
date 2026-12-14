@@ -1,0 +1,173 @@
+table Dashboard1_Monthly_Value_Chain
+	lineageTag: ae387e1f-df8d-5f1b-a427-075e692bc2fe
+
+	measure 'Monthly Closing Stock' = SUM(Dashboard1_Monthly_Value_Chain[MonthEndClosingPacks])
+		formatString: #,0
+		lineageTag: b208a1f1-8a53-5ce8-995e-d892aaf3f8c4
+
+	measure 'Monthly Pharmacy Sold' = SUM(Dashboard1_Monthly_Value_Chain[PharmacySoldPacks])
+		formatString: #,0
+		lineageTag: 1e48da1b-66ee-58e7-bd46-aa8de5f11a62
+
+	measure 'Monthly Mfg Produced' = SUM(Dashboard1_Monthly_Value_Chain[MfgProducedPacks])
+		formatString: #,0
+		lineageTag: 05b74a43-9808-5d3e-b287-2efe696e225c
+
+	measure 'Monthly Hospital Requested' = SUM(Dashboard1_Monthly_Value_Chain[HospitalRequestedPacks])
+		formatString: #,0
+		lineageTag: 1f664440-c910-55ca-8b82-d6bd79ff3621
+
+	column YearMonth
+		dataType: int64
+		formatString: #,0
+		lineageTag: 03efe9b9-e4b2-5bda-b748-a2f570d38bd7
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthLabel
+		dataType: string
+		lineageTag: 1d6f1a76-b586-54db-b1e4-037057ff0d39
+		summarizeBy: none
+		sourceColumn: MonthLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: #,0
+		lineageTag: c9aa2181-bd93-58f8-83a8-95cb65977548
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: #,0
+		lineageTag: e12923a2-f603-5864-9970-44d17608f8a4
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MfgProducedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: f1561339-c3cc-5aae-a8ce-a04e85a30990
+		summarizeBy: sum
+		sourceColumn: MfgProducedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveredPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: f9bec64f-250d-534f-81be-5db054e89528
+		summarizeBy: sum
+		sourceColumn: DeliveredPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthEndClosingPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 223dab02-f5ab-5d14-937e-f6c00f688e7c
+		summarizeBy: sum
+		sourceColumn: MonthEndClosingPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column PharmacySoldPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: ce598900-95d0-5707-a3fb-807f7ade567b
+		summarizeBy: sum
+		sourceColumn: PharmacySoldPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column PharmacyNetSalesUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bab52003-d1f5-51cb-8d71-dd46dc700f40
+		summarizeBy: sum
+		sourceColumn: PharmacyNetSalesUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column HospitalRequestedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7ecb70b2-26b8-5ce8-868e-9c807c3b4878
+		summarizeBy: sum
+		sourceColumn: HospitalRequestedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column HospitalUnfulfilledPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3d9bfd55-0fdc-54eb-b023-c41b2559ac29
+		summarizeBy: sum
+		sourceColumn: HospitalUnfulfilledPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column HospitalServiceLevelPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 141b9343-a90a-5e7f-8382-7279e48eb7f4
+		summarizeBy: sum
+		sourceColumn: HospitalServiceLevelPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEFOCompliancePct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d2683ac6-8032-587b-8818-2136433b8004
+		summarizeBy: sum
+		sourceColumn: FEFOCompliancePct
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockoutEvents
+		dataType: int64
+		formatString: #,0
+		lineageTag: b895ff5e-c25e-579a-b016-7c07de4c892e
+		summarizeBy: sum
+		sourceColumn: StockoutEvents
+
+		annotation SummarizationSetBy = Automatic
+
+	column IoTReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3f693ac9-67c1-5bcf-a88d-90ef60316107
+		summarizeBy: sum
+		sourceColumn: IoTReadings
+
+		annotation SummarizationSetBy = Automatic
+
+	column IoTExcursions
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4ea21db3-2d0c-5743-ac9a-15818e57fa6d
+		summarizeBy: sum
+		sourceColumn: IoTExcursions
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard1_Monthly_Value_Chain = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard1_Monthly_Value_Chain.csv") else File.Contents(DataFolder & "Dashboard1_Monthly_Value_Chain.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"YearMonth", Int64.Type}, {"MonthLabel", type text}, {"Year", Int64.Type}, {"MonthNumber", Int64.Type}, {"MfgProducedPacks", Int64.Type}, {"DeliveredPacks", Int64.Type}, {"MonthEndClosingPacks", Int64.Type}, {"PharmacySoldPacks", Int64.Type}, {"PharmacyNetSalesUSD", type number}, {"HospitalRequestedPacks", Int64.Type}, {"HospitalUnfulfilledPacks", Int64.Type}, {"HospitalServiceLevelPct", type number}, {"FEFOCompliancePct", type number}, {"StockoutEvents", Int64.Type}, {"IoTReadings", Int64.Type}, {"IoTExcursions", Int64.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

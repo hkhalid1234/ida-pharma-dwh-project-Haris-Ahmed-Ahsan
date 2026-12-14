@@ -1,0 +1,94 @@
+table DE_Pipeline_SLA_Summary
+	lineageTag: 17a137ab-89d7-56bc-a601-f4653acd22eb
+
+	measure 'SLA Compliance %' = DIVIDE(SUM(DE_Pipeline_SLA_Summary[MetSLA]), COUNTROWS(DE_Pipeline_SLA_Summary))
+		formatString: 0.0%
+		lineageTag: 733b9289-003e-5473-ab2c-5eddefb73719
+
+	column PipelineName
+		dataType: string
+		lineageTag: 2f4c822b-4e32-5ac4-bcea-5289e019d722
+		summarizeBy: none
+		sourceColumn: PipelineName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchID
+		dataType: string
+		lineageTag: 3d7a29b4-6d7e-5cf9-9e82-ce3a51057de4
+		summarizeBy: none
+		sourceColumn: BatchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StageName
+		dataType: string
+		lineageTag: 87d62bc9-1330-5090-b719-230a8117a3ea
+		summarizeBy: none
+		sourceColumn: StageName
+
+		annotation SummarizationSetBy = Automatic
+
+	column DurationSeconds
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c3164caa-d975-5e92-9dd1-8a8d21953fb0
+		summarizeBy: sum
+		sourceColumn: DurationSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column SLATargetSeconds
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6c72bc14-bf51-5711-afd4-267f2c0aff2b
+		summarizeBy: sum
+		sourceColumn: SLATargetSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column MetSLA
+		dataType: int64
+		formatString: #,0
+		lineageTag: 9a092565-2325-58f1-b4a6-d919ab82df27
+		summarizeBy: sum
+		sourceColumn: MetSLA
+
+		annotation SummarizationSetBy = Automatic
+
+	column RetriesUsed
+		dataType: int64
+		formatString: #,0
+		lineageTag: d9c0cc1c-da2c-5bf7-9fab-94d8ccfee832
+		summarizeBy: sum
+		sourceColumn: RetriesUsed
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 6c4a5dbe-46f7-5524-95d8-76f7593c3d06
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoggedAt
+		dataType: string
+		lineageTag: 9a1f8e66-ed9c-5ff6-a369-587620d7e228
+		summarizeBy: none
+		sourceColumn: LoggedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DE_Pipeline_SLA_Summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "DE_Pipeline_SLA_Summary.csv") else File.Contents(DataFolder & "DE_Pipeline_SLA_Summary.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"PipelineName", type text}, {"BatchID", type text}, {"StageName", type text}, {"DurationSeconds", type number}, {"SLATargetSeconds", type number}, {"MetSLA", Int64.Type}, {"RetriesUsed", Int64.Type}, {"Status", type text}, {"LoggedAt", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,126 @@
+table DE_Streaming_Ingestion
+	lineageTag: 4a1936b0-c675-53eb-8f47-d1cd461584fe
+
+	measure 'Avg Stream Throughput EPS' = AVERAGE(DE_Streaming_Ingestion[ThroughputEPS])
+		formatString: #,0
+		lineageTag: f46db73e-38b8-5fd3-9ecd-825dc0eff68b
+
+	measure 'Stream Dropped Events' = SUM(DE_Streaming_Ingestion[EventsDropped])
+		formatString: #,0
+		lineageTag: 1040e37e-70b4-53ee-9871-f50156a3b0d4
+
+	column StreamName
+		dataType: string
+		lineageTag: 118018fc-0c27-58ca-9cb6-a3095bd6024a
+		summarizeBy: none
+		sourceColumn: StreamName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchID
+		dataType: string
+		lineageTag: 7da17e9e-f129-5ff6-bece-a0929598f9d7
+		summarizeBy: none
+		sourceColumn: BatchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MicroBatchNo
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7f7d3aa9-630e-533c-ae57-60ec89062ae0
+		summarizeBy: none
+		sourceColumn: MicroBatchNo
+
+		annotation SummarizationSetBy = Automatic
+
+	column EventsReceived
+		dataType: int64
+		formatString: #,0
+		lineageTag: 222ee119-cd8b-5b77-9e51-60dd7e934994
+		summarizeBy: sum
+		sourceColumn: EventsReceived
+
+		annotation SummarizationSetBy = Automatic
+
+	column EventsIngested
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3dee314c-cf70-5c53-9b8b-9aae699b65e2
+		summarizeBy: sum
+		sourceColumn: EventsIngested
+
+		annotation SummarizationSetBy = Automatic
+
+	column EventsDropped
+		dataType: int64
+		formatString: #,0
+		lineageTag: 1c70d917-4e7b-561f-9a5e-90c4b62727ed
+		summarizeBy: sum
+		sourceColumn: EventsDropped
+
+		annotation SummarizationSetBy = Automatic
+
+	column DurationSeconds
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0e351705-4d23-5649-8946-2efd8cb3bd9a
+		summarizeBy: sum
+		sourceColumn: DurationSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column ThroughputEPS
+		dataType: double
+		formatString: #,0.00
+		lineageTag: af2dfd15-3435-5c32-8816-7ad4fa202db8
+		summarizeBy: sum
+		sourceColumn: ThroughputEPS
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgLatencySec
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f48f81b5-729f-5cb9-8322-152575a13cad
+		summarizeBy: sum
+		sourceColumn: AvgLatencySec
+
+		annotation SummarizationSetBy = Automatic
+
+	column P95LatencySec
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 2606ee62-8dbe-514c-9718-0c886fc468c0
+		summarizeBy: sum
+		sourceColumn: P95LatencySec
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 2caa7d03-c431-555c-bfec-66045b0aff5d
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column IngestedAt
+		dataType: string
+		lineageTag: 65b8da01-b8a9-5e2e-a92c-bcfa3cf4d747
+		summarizeBy: none
+		sourceColumn: IngestedAt
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DE_Streaming_Ingestion = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "DE_Streaming_Ingestion.csv") else File.Contents(DataFolder & "DE_Streaming_Ingestion.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"StreamName", type text}, {"BatchID", type text}, {"MicroBatchNo", Int64.Type}, {"EventsReceived", Int64.Type}, {"EventsIngested", Int64.Type}, {"EventsDropped", Int64.Type}, {"DurationSeconds", type number}, {"ThroughputEPS", type number}, {"AvgLatencySec", type number}, {"P95LatencySec", type number}, {"Status", type text}, {"IngestedAt", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

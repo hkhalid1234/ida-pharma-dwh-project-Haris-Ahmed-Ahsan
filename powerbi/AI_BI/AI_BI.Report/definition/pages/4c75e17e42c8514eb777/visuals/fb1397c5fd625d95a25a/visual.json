@@ -1,0 +1,185 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "fb1397c5fd625d95a25a",
+  "position": {
+    "x": 20,
+    "y": 235,
+    "z": 10000,
+    "width": 1180,
+    "height": 390,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard1_Monthly_Value_Chain"
+                    }
+                  },
+                  "Property": "MonthLabel"
+                }
+              },
+              "queryRef": "Dashboard1_Monthly_Value_Chain.MonthLabel",
+              "nativeQueryRef": "Month",
+              "displayName": "Month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard1_Monthly_Value_Chain"
+                    }
+                  },
+                  "Property": "Monthly Closing Stock"
+                }
+              },
+              "queryRef": "Dashboard1_Monthly_Value_Chain.Monthly Closing Stock",
+              "nativeQueryRef": "Warehouse Closing Packs",
+              "displayName": "Warehouse Closing Packs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard1_Monthly_Value_Chain"
+                    }
+                  },
+                  "Property": "Monthly Pharmacy Sold"
+                }
+              },
+              "queryRef": "Dashboard1_Monthly_Value_Chain.Monthly Pharmacy Sold",
+              "nativeQueryRef": "Pharmacy Sold Packs",
+              "displayName": "Pharmacy Sold Packs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard1_Monthly_Value_Chain"
+                    }
+                  },
+                  "Property": "Monthly Mfg Produced"
+                }
+              },
+              "queryRef": "Dashboard1_Monthly_Value_Chain.Monthly Mfg Produced",
+              "nativeQueryRef": "Mfg Produced Packs",
+              "displayName": "Mfg Produced Packs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard1_Monthly_Value_Chain"
+                    }
+                  },
+                  "Property": "Monthly Hospital Requested"
+                }
+              },
+              "queryRef": "Dashboard1_Monthly_Value_Chain.Monthly Hospital Requested",
+              "nativeQueryRef": "Hospital Requested Packs",
+              "displayName": "Hospital Requested Packs"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Enterprise monthly value chain: Manufacturing -> Warehouse Closing -> Pharmacy Sales -> Hospital Demand'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

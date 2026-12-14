@@ -1,0 +1,214 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "059dfb7a6e6251d6b09d",
+  "position": {
+    "x": 895,
+    "y": 655,
+    "z": 13000,
+    "width": 685,
+    "height": 405,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Storage_And_SLA"
+                    }
+                  },
+                  "Property": "Layer"
+                }
+              },
+              "queryRef": "DE_Storage_And_SLA.Layer",
+              "nativeQueryRef": "Layer",
+              "displayName": "Layer"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Storage_And_SLA"
+                    }
+                  },
+                  "Property": "ObjectName"
+                }
+              },
+              "queryRef": "DE_Storage_And_SLA.ObjectName",
+              "nativeQueryRef": "Table / DuckDB File",
+              "displayName": "Table / DuckDB File"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Storage_And_SLA"
+                    }
+                  },
+                  "Property": "RowCount"
+                }
+              },
+              "queryRef": "DE_Storage_And_SLA.RowCount",
+              "nativeQueryRef": "Rows",
+              "displayName": "Rows"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Storage_And_SLA"
+                    }
+                  },
+                  "Property": "SizeMB"
+                }
+              },
+              "queryRef": "DE_Storage_And_SLA.SizeMB",
+              "nativeQueryRef": "Size (MB)",
+              "displayName": "Size (MB)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Storage_And_SLA"
+                    }
+                  },
+                  "Property": "MinDate"
+                }
+              },
+              "queryRef": "DE_Storage_And_SLA.MinDate",
+              "nativeQueryRef": "From Date",
+              "displayName": "From Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DE_Storage_And_SLA"
+                    }
+                  },
+                  "Property": "MaxDate"
+                }
+              },
+              "queryRef": "DE_Storage_And_SLA.MaxDate",
+              "nativeQueryRef": "To Date",
+              "displayName": "To Date"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DE_Storage_And_SLA"
+                  }
+                },
+                "Property": "RowCount"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Enterprise storage footprint & partition date coverage'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

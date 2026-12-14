@@ -1,0 +1,114 @@
+table Dashboard3_Near_Expiry_Lots
+	lineageTag: 7cdd8d50-f910-5fe4-8467-559989045605
+
+	column WarehouseLotID
+		dataType: string
+		lineageTag: 3b70e8a7-e3fb-5355-be4b-c93702b6efdb
+		summarizeBy: none
+		sourceColumn: WarehouseLotID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductionBatchID
+		dataType: string
+		lineageTag: 022c6df4-a697-59ce-84e6-b491b6225580
+		summarizeBy: none
+		sourceColumn: ProductionBatchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseID
+		dataType: string
+		lineageTag: 5eb201aa-c524-5dd8-a98f-65eda037eba2
+		summarizeBy: none
+		sourceColumn: WarehouseID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedicineID
+		dataType: string
+		lineageTag: 36c79b0f-eeb2-5362-b107-2ae400aa710f
+		summarizeBy: none
+		sourceColumn: MedicineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedName
+		dataType: string
+		lineageTag: 11c53a5c-2676-5795-93dd-480557eaf4a2
+		summarizeBy: none
+		sourceColumn: MedName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ColdStorageFlag
+		dataType: string
+		lineageTag: 022e3111-5fe5-5d97-9357-cf73d6e068f5
+		summarizeBy: none
+		sourceColumn: ColdStorageFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column StorageZoneID
+		dataType: string
+		lineageTag: d1ad3496-2d85-5cf5-a177-3265dba3e29d
+		summarizeBy: none
+		sourceColumn: StorageZoneID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BatchExpiryDate
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: c6bbe578-2f80-5c6b-a83c-66b6da0f7a45
+		summarizeBy: none
+		sourceColumn: BatchExpiryDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysToExpiry
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3d5446a9-4591-57c8-a989-64de2e5b93a4
+		summarizeBy: none
+		sourceColumn: DaysToExpiry
+
+		annotation SummarizationSetBy = Automatic
+
+	column LatestClosingPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3b8458b8-4152-59f2-bf8b-592e0cc282aa
+		summarizeBy: sum
+		sourceColumn: LatestClosingPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column ValueUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f6914255-4503-5c7c-97ec-a570de2a9c40
+		summarizeBy: sum
+		sourceColumn: ValueUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiryWindow
+		dataType: string
+		lineageTag: 216d9d33-b8e2-5510-b259-54b8775d8b09
+		summarizeBy: none
+		sourceColumn: ExpiryWindow
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard3_Near_Expiry_Lots = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard3_Near_Expiry_Lots.csv") else File.Contents(DataFolder & "Dashboard3_Near_Expiry_Lots.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"WarehouseLotID", type text}, {"ProductionBatchID", type text}, {"WarehouseID", type text}, {"MedicineID", type text}, {"MedName", type text}, {"ColdStorageFlag", type text}, {"StorageZoneID", type text}, {"BatchExpiryDate", type date}, {"DaysToExpiry", Int64.Type}, {"LatestClosingPacks", Int64.Type}, {"ValueUSD", type number}, {"ExpiryWindow", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,263 @@
+table Dashboard1_SKU_Action_Plan
+	lineageTag: b53d446b-77e1-5265-92a3-c4227b102c62
+
+	measure 'Protected Value USD' = SUM(Dashboard1_SKU_Action_Plan[ProtectedValueUSD])
+		formatString: \$#,0
+		lineageTag: 7deb0476-5188-532f-8a66-f9f83256bfcd
+
+	measure 'SKU Count' = COUNTROWS(Dashboard1_SKU_Action_Plan)
+		formatString: #,0
+		lineageTag: 307b821e-e9e8-52dc-b399-08108fb0d48f
+
+	measure 'Urgent Reorder SKUs' = CALCULATE(COUNTROWS(Dashboard1_SKU_Action_Plan), Dashboard1_SKU_Action_Plan[RecommendedAction] = "URGENT_REORDER")
+		formatString: #,0
+		lineageTag: 76a87c8f-3d6b-5089-8e34-95e57d0f8f8e
+
+	column MedicineID
+		dataType: string
+		lineageTag: 1d421e26-9d15-5931-86d8-b73f596ba129
+		summarizeBy: none
+		sourceColumn: MedicineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedName
+		dataType: string
+		lineageTag: 77858f69-5d1c-5d76-9b0d-cd1475ee0c07
+		summarizeBy: none
+		sourceColumn: MedName
+
+		annotation SummarizationSetBy = Automatic
+
+	column BrandName
+		dataType: string
+		lineageTag: 2efa995f-959f-5dd1-981c-75316fa32346
+		summarizeBy: none
+		sourceColumn: BrandName
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiseaseCategory
+		dataType: string
+		lineageTag: cd9be373-f0d6-5b8c-9937-0cbd4f72ea74
+		summarizeBy: none
+		sourceColumn: DiseaseCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column ColdStorageFlag
+		dataType: string
+		lineageTag: c4b128e3-bc1e-527f-a957-e8b6413cec70
+		summarizeBy: none
+		sourceColumn: ColdStorageFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column SafetyStockDays
+		dataType: int64
+		formatString: #,0
+		lineageTag: b8ff754f-aaac-59ba-a7d9-cd7daf4a4919
+		summarizeBy: none
+		sourceColumn: SafetyStockDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column ManufacturingLeadTimeDays
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4de5d2b4-e262-57d8-be7d-41335d389854
+		summarizeBy: none
+		sourceColumn: ManufacturingLeadTimeDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitManufacturingCostUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 979ff22d-5379-5dfe-96a0-22612bc8579e
+		summarizeBy: sum
+		sourceColumn: UnitManufacturingCostUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column WholesalePriceUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4d1539a3-e53e-58ee-a100-412042983d88
+		summarizeBy: sum
+		sourceColumn: WholesalePriceUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column MfgProducedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: d7c03a8d-aec4-52c4-93ce-c32ee7c1fb30
+		summarizeBy: sum
+		sourceColumn: MfgProducedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeliveredPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8e0e1628-6e09-5088-b68a-586521783701
+		summarizeBy: sum
+		sourceColumn: DeliveredPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column CarrierOTIFPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 40f674c0-a836-5195-a2e4-bd66f8dafb14
+		summarizeBy: sum
+		sourceColumn: CarrierOTIFPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column CurrentClosingPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 89516819-1976-51f0-9fd6-5a99d5078470
+		summarizeBy: sum
+		sourceColumn: CurrentClosingPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column Expiry90dPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: ef1682c4-f65b-5ede-bc23-deee23543efc
+		summarizeBy: sum
+		sourceColumn: Expiry90dPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column Expiry180dPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: b816fed6-74c9-5e0a-bc7b-09f7d2af7f95
+		summarizeBy: sum
+		sourceColumn: Expiry180dPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiryRiskUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 8130850f-b119-5ad7-b016-51c3ae4b0395
+		summarizeBy: sum
+		sourceColumn: ExpiryRiskUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column StockoutEvents
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7b2132c1-b26f-575a-a6da-13456d16f198
+		summarizeBy: sum
+		sourceColumn: StockoutEvents
+
+		annotation SummarizationSetBy = Automatic
+
+	column IoTExcursions
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5aeb4949-fadf-50cf-b889-71ccd9f08929
+		summarizeBy: sum
+		sourceColumn: IoTExcursions
+
+		annotation SummarizationSetBy = Automatic
+
+	column PharmacySoldPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 24524cf9-9aa5-50d2-9a2c-e01608163188
+		summarizeBy: sum
+		sourceColumn: PharmacySoldPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column PharmacyNetSalesUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c3cfcef9-1d88-5e13-88f0-dbf3a7f4d404
+		summarizeBy: sum
+		sourceColumn: PharmacyNetSalesUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column HospitalRequestedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 312c8812-1b99-5b8f-9604-b3cb6b8c9ba9
+		summarizeBy: sum
+		sourceColumn: HospitalRequestedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column HospitalUnfulfilledPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: ec45c02b-9e53-5741-82ee-e38191aadb7b
+		summarizeBy: sum
+		sourceColumn: HospitalUnfulfilledPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column HospitalUnfulfilledPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f75ef429-6fa2-53f9-ab93-ad012fdac965
+		summarizeBy: sum
+		sourceColumn: HospitalUnfulfilledPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvgMonthlyDemandPacks
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 158651f1-f54e-574e-889f-9e77ac393d3f
+		summarizeBy: sum
+		sourceColumn: AvgMonthlyDemandPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthsOfSupply
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 4aea72fb-a7a0-5846-bc30-ca6c73cd1f31
+		summarizeBy: none
+		sourceColumn: MonthsOfSupply
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecommendedAction
+		dataType: string
+		lineageTag: 419f0a18-ddd1-5040-8f8c-ae9707aad342
+		summarizeBy: none
+		sourceColumn: RecommendedAction
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProtectedValueUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 9551b9ef-0aad-56e9-98a9-d472e42fecfa
+		summarizeBy: sum
+		sourceColumn: ProtectedValueUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard1_SKU_Action_Plan = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard1_SKU_Action_Plan.csv") else File.Contents(DataFolder & "Dashboard1_SKU_Action_Plan.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"MedicineID", type text}, {"MedName", type text}, {"BrandName", type text}, {"DiseaseCategory", type text}, {"ColdStorageFlag", type text}, {"SafetyStockDays", Int64.Type}, {"ManufacturingLeadTimeDays", Int64.Type}, {"UnitManufacturingCostUSD", type number}, {"WholesalePriceUSD", type number}, {"MfgProducedPacks", Int64.Type}, {"DeliveredPacks", Int64.Type}, {"CarrierOTIFPct", type number}, {"CurrentClosingPacks", Int64.Type}, {"Expiry90dPacks", Int64.Type}, {"Expiry180dPacks", Int64.Type}, {"ExpiryRiskUSD", type number}, {"StockoutEvents", Int64.Type}, {"IoTExcursions", Int64.Type}, {"PharmacySoldPacks", Int64.Type}, {"PharmacyNetSalesUSD", type number}, {"HospitalRequestedPacks", Int64.Type}, {"HospitalUnfulfilledPacks", Int64.Type}, {"HospitalUnfulfilledPct", type number}, {"AvgMonthlyDemandPacks", type number}, {"MonthsOfSupply", type number}, {"RecommendedAction", type text}, {"ProtectedValueUSD", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

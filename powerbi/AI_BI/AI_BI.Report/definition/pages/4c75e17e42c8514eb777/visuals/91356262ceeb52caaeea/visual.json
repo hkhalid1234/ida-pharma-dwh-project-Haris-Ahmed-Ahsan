@@ -1,0 +1,259 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "91356262ceeb52caaeea",
+  "position": {
+    "x": 20,
+    "y": 640,
+    "z": 12000,
+    "width": 1560,
+    "height": 420,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard1_SKU_Action_Plan"
+                    }
+                  },
+                  "Property": "MedicineID"
+                }
+              },
+              "queryRef": "Dashboard1_SKU_Action_Plan.MedicineID",
+              "nativeQueryRef": "ID",
+              "displayName": "ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard1_SKU_Action_Plan"
+                    }
+                  },
+                  "Property": "MedName"
+                }
+              },
+              "queryRef": "Dashboard1_SKU_Action_Plan.MedName",
+              "nativeQueryRef": "Medicine",
+              "displayName": "Medicine"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard1_SKU_Action_Plan"
+                    }
+                  },
+                  "Property": "DiseaseCategory"
+                }
+              },
+              "queryRef": "Dashboard1_SKU_Action_Plan.DiseaseCategory",
+              "nativeQueryRef": "Category",
+              "displayName": "Category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard1_SKU_Action_Plan"
+                    }
+                  },
+                  "Property": "CurrentClosingPacks"
+                }
+              },
+              "queryRef": "Dashboard1_SKU_Action_Plan.CurrentClosingPacks",
+              "nativeQueryRef": "Closing Packs",
+              "displayName": "Closing Packs"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard1_SKU_Action_Plan"
+                    }
+                  },
+                  "Property": "MonthsOfSupply"
+                }
+              },
+              "queryRef": "Dashboard1_SKU_Action_Plan.MonthsOfSupply",
+              "nativeQueryRef": "Months Supply",
+              "displayName": "Months Supply"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard1_SKU_Action_Plan"
+                    }
+                  },
+                  "Property": "ExpiryRiskUSD"
+                }
+              },
+              "queryRef": "Dashboard1_SKU_Action_Plan.ExpiryRiskUSD",
+              "nativeQueryRef": "Expiry 180d $",
+              "displayName": "Expiry 180d $"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard1_SKU_Action_Plan"
+                    }
+                  },
+                  "Property": "HospitalUnfulfilledPacks"
+                }
+              },
+              "queryRef": "Dashboard1_SKU_Action_Plan.HospitalUnfulfilledPacks",
+              "nativeQueryRef": "Unfulfilled",
+              "displayName": "Unfulfilled"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard1_SKU_Action_Plan"
+                    }
+                  },
+                  "Property": "RecommendedAction"
+                }
+              },
+              "queryRef": "Dashboard1_SKU_Action_Plan.RecommendedAction",
+              "nativeQueryRef": "Recommended Action",
+              "displayName": "Recommended Action"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard1_SKU_Action_Plan"
+                    }
+                  },
+                  "Property": "ProtectedValueUSD"
+                }
+              },
+              "queryRef": "Dashboard1_SKU_Action_Plan.ProtectedValueUSD",
+              "nativeQueryRef": "Protected $",
+              "displayName": "Protected $"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard1_SKU_Action_Plan"
+                  }
+                },
+                "Property": "ProtectedValueUSD"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'SKU-level inventory decision matrix: Top medicines requiring reorder, FEFO rebalance, or QA hold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

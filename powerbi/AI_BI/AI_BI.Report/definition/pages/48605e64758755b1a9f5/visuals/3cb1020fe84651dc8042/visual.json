@@ -1,0 +1,229 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "3cb1020fe84651dc8042",
+  "position": {
+    "x": 895,
+    "y": 655,
+    "z": 12000,
+    "width": 685,
+    "height": 405,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Near_Expiry_Lots"
+                    }
+                  },
+                  "Property": "WarehouseLotID"
+                }
+              },
+              "queryRef": "Dashboard3_Near_Expiry_Lots.WarehouseLotID",
+              "nativeQueryRef": "Lot ID",
+              "displayName": "Lot ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Near_Expiry_Lots"
+                    }
+                  },
+                  "Property": "WarehouseID"
+                }
+              },
+              "queryRef": "Dashboard3_Near_Expiry_Lots.WarehouseID",
+              "nativeQueryRef": "WH",
+              "displayName": "WH"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Near_Expiry_Lots"
+                    }
+                  },
+                  "Property": "MedName"
+                }
+              },
+              "queryRef": "Dashboard3_Near_Expiry_Lots.MedName",
+              "nativeQueryRef": "Medicine",
+              "displayName": "Medicine"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Near_Expiry_Lots"
+                    }
+                  },
+                  "Property": "DaysToExpiry"
+                }
+              },
+              "queryRef": "Dashboard3_Near_Expiry_Lots.DaysToExpiry",
+              "nativeQueryRef": "Days Left",
+              "displayName": "Days Left"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Near_Expiry_Lots"
+                    }
+                  },
+                  "Property": "LatestClosingPacks"
+                }
+              },
+              "queryRef": "Dashboard3_Near_Expiry_Lots.LatestClosingPacks",
+              "nativeQueryRef": "Closing Packs",
+              "displayName": "Closing Packs"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Near_Expiry_Lots"
+                    }
+                  },
+                  "Property": "ValueUSD"
+                }
+              },
+              "queryRef": "Dashboard3_Near_Expiry_Lots.ValueUSD",
+              "nativeQueryRef": "Risk Value $",
+              "displayName": "Risk Value $"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dashboard3_Near_Expiry_Lots"
+                    }
+                  },
+                  "Property": "ExpiryWindow"
+                }
+              },
+              "queryRef": "Dashboard3_Near_Expiry_Lots.ExpiryWindow",
+              "nativeQueryRef": "Window",
+              "displayName": "Window"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dashboard3_Near_Expiry_Lots"
+                  }
+                },
+                "Property": "DaysToExpiry"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Exact warehouse lots nearest expiry requiring priority FEFO dispatch'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

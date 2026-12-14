@@ -1,0 +1,144 @@
+table Dashboard2_Carrier_Performance
+	lineageTag: 1d620ea2-0b75-507f-809e-9825a80570be
+
+	measure 'Carrier OTIF Rate %' = DIVIDE(SUM(Dashboard2_Carrier_Performance[OTIFLines]), SUM(Dashboard2_Carrier_Performance[ShipmentLines]))
+		formatString: 0.0%
+		lineageTag: 1dcc3a2d-b002-5712-9cbe-8d2e6935f2ce
+
+	measure 'Carrier Freight Per Pack' = DIVIDE(SUM(Dashboard2_Carrier_Performance[FreightCostUSD]), SUM(Dashboard2_Carrier_Performance[ShippedPacks]))
+		formatString: \$0.00
+		lineageTag: 3269d89e-a148-52a7-90da-f3a76ca3e560
+
+	column CarrierID
+		dataType: string
+		lineageTag: 3a58ab97-40bc-5e40-9b78-ebe010d18f23
+		summarizeBy: none
+		sourceColumn: CarrierID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CarrierName
+		dataType: string
+		lineageTag: 26970532-c257-5d73-b182-f72a69844f6a
+		summarizeBy: none
+		sourceColumn: CarrierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransportMode
+		dataType: string
+		lineageTag: 96c88aca-9be1-59c8-a208-5ea563bde297
+		summarizeBy: none
+		sourceColumn: TransportMode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ColdChainCapableFlag
+		dataType: string
+		lineageTag: 00e1dd38-3099-5e7d-a407-0e318c7eed66
+		summarizeBy: none
+		sourceColumn: ColdChainCapableFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShipmentLines
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5ed06689-05a4-5a5a-8b97-8efdc2547178
+		summarizeBy: sum
+		sourceColumn: ShipmentLines
+
+		annotation SummarizationSetBy = Automatic
+
+	column OTIFLines
+		dataType: int64
+		formatString: #,0
+		lineageTag: cc1e4c4d-aeb4-5680-8942-54c7031203cb
+		summarizeBy: sum
+		sourceColumn: OTIFLines
+
+		annotation SummarizationSetBy = Automatic
+
+	column OTIFPct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d193089c-685d-544f-8e9a-e8038b55a5b2
+		summarizeBy: sum
+		sourceColumn: OTIFPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShippedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7891042a-ffbe-5c75-9417-a5b649872d2f
+		summarizeBy: sum
+		sourceColumn: ShippedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column DamagedPacks
+		dataType: int64
+		formatString: #,0
+		lineageTag: d38ddca9-514a-5405-b165-17dc9dabfb49
+		summarizeBy: sum
+		sourceColumn: DamagedPacks
+
+		annotation SummarizationSetBy = Automatic
+
+	column FreightCostUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: b25c7d51-a6ed-5689-ba23-239fa9a942ff
+		summarizeBy: sum
+		sourceColumn: FreightCostUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column FreightPerPackUSD
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a88fcf6f-0126-5273-9efc-f17779c27e9d
+		summarizeBy: sum
+		sourceColumn: FreightPerPackUSD
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransitReadings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 59566df1-d008-5045-974a-59f5948eb117
+		summarizeBy: sum
+		sourceColumn: TransitReadings
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransitExcursions
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2e2eec26-85de-53aa-952b-b8bdbfd52ef6
+		summarizeBy: sum
+		sourceColumn: TransitExcursions
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxShockG
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 0b3d4f1e-2196-5f77-9a24-8c9b9d5086d4
+		summarizeBy: sum
+		sourceColumn: MaxShockG
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dashboard2_Carrier_Performance = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(if Text.StartsWith(DataFolder, "http") then Web.Contents(DataFolder & "Dashboard2_Carrier_Performance.csv") else File.Contents(DataFolder & "Dashboard2_Carrier_Performance.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"CarrierID", type text}, {"CarrierName", type text}, {"TransportMode", type text}, {"ColdChainCapableFlag", type text}, {"ShipmentLines", Int64.Type}, {"OTIFLines", Int64.Type}, {"OTIFPct", type number}, {"ShippedPacks", Int64.Type}, {"DamagedPacks", Int64.Type}, {"FreightCostUSD", type number}, {"FreightPerPackUSD", type number}, {"TransitReadings", Int64.Type}, {"TransitExcursions", Int64.Type}, {"MaxShockG", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

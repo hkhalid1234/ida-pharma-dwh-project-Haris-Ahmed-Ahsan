@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder","Dashboard1_Enterprise_KPIs","Dashboard1_SKU_Action_Plan","Dashboard1_Monthly_Value_Chain","Dashboard2_Warehouse_Balance","Dashboard2_Carrier_Performance","Dashboard3_Enterprise_Traceability","Dashboard3_Near_Expiry_Lots","Refresh_Log","DE_Batch_Ingestion","DE_Streaming_Ingestion","DE_Query_Performance","DE_Storage_And_SLA","DE_Pipeline_SLA_Summary"]
+
+ref table Dashboard1_Enterprise_KPIs
+ref table Dashboard1_SKU_Action_Plan
+ref table Dashboard1_Monthly_Value_Chain
+ref table Dashboard2_Warehouse_Balance
+ref table Dashboard2_Carrier_Performance
+ref table Dashboard3_Enterprise_Traceability
+ref table Dashboard3_Near_Expiry_Lots
+ref table Refresh_Log
+ref table DE_Batch_Ingestion
+ref table DE_Streaming_Ingestion
+ref table DE_Query_Performance
+ref table DE_Storage_And_SLA
+ref table DE_Pipeline_SLA_Summary
+
+ref cultureInfo en-US
